@@ -470,3 +470,353 @@ async function loadContent() {
 }
 
 loadContent();
+
+
+
+// ==========================================
+// BRAND APPEARANCE MANAGEMENT
+// ==========================================
+
+const brandDefaults = {
+    backgroundColor: "#faf5e5",
+    primaryColor: "#25483e",
+    accentColor: "#368c7c",
+    highlightColor: "#d4aa38",
+    secondaryBackgroundColor: "#e5e9d5",
+    cardBackgroundColor: "#ffffff",
+    mutedTextColor: "#637268",
+    oliveColor: "#87934e",
+    borderColor: "#dddccb",
+
+    headingFont: "Playfair Display",
+    bodyFont: "DM Sans",
+
+    buttonStyle: "rounded",
+    heroImageShape: "arch",
+
+    navigationLogo: "/images/logo.webp.jpg",
+    favicon: "/images/logo.webp.jpg",
+    logoSize: 85
+};
+
+// Validate color values.
+
+function validBrandColor(value, fallback) {
+    return typeof value === "string" &&
+        /^#[0-9a-fA-F]{6}$/.test(value)
+        ? value
+        : fallback;
+}
+
+// Calculate color contrast.
+
+function brandLuminance(hex) {
+    const rgb = hex.slice(1).match(/.{2}/g)
+        .map(value => parseInt(value, 16) / 255)
+        .map(value =>
+            value <= 0.04045
+                ? value / 12.92
+                : Math.pow(
+                    (value + 0.055) / 1.055,
+                    2.4
+                )
+        );
+
+    return (
+        0.2126 * rgb[0] +
+        0.7152 * rgb[1] +
+        0.0722 * rgb[2]
+    );
+}
+
+function brandContrast(first, second) {
+    const a = brandLuminance(first);
+    const b = brandLuminance(second);
+
+    return (
+        (Math.max(a, b) + 0.05) /
+        (Math.min(a, b) + 0.05)
+    );
+}
+
+function readableBrandColor(preferred, background) {
+    if (brandContrast(preferred, background) >= 4.5) {
+        return preferred;
+    }
+
+    return brandContrast("#000000", background) >
+        brandContrast("#ffffff", background)
+        ? "#000000"
+        : "#ffffff";
+}
+
+// Approved website fonts.
+
+const brandFonts = {
+    "Playfair Display":
+        '"Playfair Display", Georgia, serif',
+
+    "DM Sans":
+        '"DM Sans", Arial, sans-serif',
+
+    "Georgia":
+        'Georgia, serif',
+
+    "Arial":
+        'Arial, sans-serif'
+};
+
+// Approved button styles.
+
+const brandButtonStyles = {
+    rounded: "40px",
+    soft: "10px",
+    square: "0px"
+};
+
+// Approved homepage image shapes.
+
+const brandImageShapes = {
+    arch: "48% 48% 12px 12px",
+    rounded: "24px",
+    circle: "50%",
+    square: "0px"
+};
+
+// Safely update the navigation logo.
+
+function updateBrandLogo(path) {
+    const logo = document.querySelector(".brand img");
+    const url = imageUrl(path);
+
+    if (!logo || !url) return;
+
+    const testImage = new Image();
+
+    testImage.onload = () => {
+        logo.src = url;
+    };
+
+    testImage.src = url;
+}
+
+// Safely update the browser tab icon.
+
+function updateBrandFavicon(path) {
+    const url = imageUrl(path);
+
+    if (!url) return;
+
+    const testImage = new Image();
+
+    testImage.onload = () => {
+        let favicon = document.querySelector(
+            'link[rel="icon"]'
+        );
+
+        if (!favicon) {
+            favicon = document.createElement("link");
+            favicon.rel = "icon";
+            document.head.appendChild(favicon);
+        }
+
+        favicon.removeAttribute("type");
+        favicon.href = url;
+    };
+
+    testImage.src = url;
+}
+
+// Apply website branding.
+
+function applyBrandAppearance(settings) {
+    const brand = {
+        ...brandDefaults,
+        ...settings
+    };
+
+    const root = document.documentElement;
+
+    const colorMap = {
+        backgroundColor: "--cream",
+        primaryColor: "--dark",
+        accentColor: "--teal",
+        highlightColor: "--gold",
+        secondaryBackgroundColor: "--sage",
+        cardBackgroundColor: "--white",
+        mutedTextColor: "--muted",
+        oliveColor: "--olive",
+        borderColor: "--border"
+    };
+
+    Object.keys(colorMap).forEach(key => {
+        brand[key] = validBrandColor(
+            brand[key],
+            brandDefaults[key]
+        );
+
+        root.style.setProperty(
+            colorMap[key],
+            brand[key]
+        );
+    });
+
+    // Accessible text colors.
+
+    const contrastPairs = [
+        [
+            "--brand-main-text",
+            brand.primaryColor,
+            brand.backgroundColor
+        ],
+        [
+            "--brand-secondary-text",
+            brand.mutedTextColor,
+            brand.backgroundColor
+        ],
+        [
+            "--brand-accent-text",
+            brand.accentColor,
+            brand.backgroundColor
+        ],
+        [
+            "--brand-button-text",
+            "#ffffff",
+            brand.primaryColor
+        ],
+        [
+            "--brand-highlight-text",
+            brand.primaryColor,
+            brand.highlightColor
+        ],
+        [
+            "--brand-contact-text",
+            brand.backgroundColor,
+            brand.primaryColor
+        ],
+        [
+            "--brand-card-text",
+            brand.primaryColor,
+            brand.cardBackgroundColor
+        ],
+        [
+            "--brand-card-muted",
+            brand.mutedTextColor,
+            brand.cardBackgroundColor
+        ],
+        [
+            "--brand-secondary-bg-text",
+            brand.primaryColor,
+            brand.secondaryBackgroundColor
+        ]
+    ];
+
+    contrastPairs.forEach(
+        ([variable, foreground, background]) => {
+            root.style.setProperty(
+                variable,
+                readableBrandColor(
+                    foreground,
+                    background
+                )
+            );
+        }
+    );
+
+    // Typography.
+
+    root.style.setProperty(
+        "--heading-font",
+        brandFonts[brand.headingFont] ||
+        brandFonts[brandDefaults.headingFont]
+    );
+
+    root.style.setProperty(
+        "--body-font",
+        brandFonts[brand.bodyFont] ||
+        brandFonts[brandDefaults.bodyFont]
+    );
+
+    // Button shape.
+
+    root.style.setProperty(
+        "--button-radius",
+        brandButtonStyles[brand.buttonStyle] ||
+        brandButtonStyles.rounded
+    );
+
+    // Homepage image shape.
+
+    root.style.setProperty(
+        "--hero-image-radius",
+        brandImageShapes[brand.heroImageShape] ||
+        brandImageShapes.arch
+    );
+
+    const heroShape =
+        Object.prototype.hasOwnProperty.call(
+            brandImageShapes,
+            brand.heroImageShape
+        )
+        ? brand.heroImageShape
+        : "arch";
+
+    root.dataset.heroShape = heroShape;
+
+    // Navigation logo size.
+
+    const requestedSize = Number(brand.logoSize);
+
+    const logoSize = Number.isFinite(requestedSize)
+        ? Math.min(120, Math.max(50, requestedSize))
+        : 85;
+
+    root.style.setProperty(
+        "--logo-size",
+        logoSize + "px"
+    );
+
+    // Update logo and favicon.
+
+    updateBrandLogo(
+        brand.navigationLogo ||
+        brandDefaults.navigationLogo
+    );
+
+    updateBrandFavicon(
+        brand.favicon ||
+        brandDefaults.favicon
+    );
+
+    // Update mobile browser theme color.
+
+    const themeColor = document.querySelector(
+        'meta[name="theme-color"]'
+    );
+
+    if (themeColor) {
+        themeColor.content = brand.primaryColor;
+    }
+}
+
+// Load branding independently from website content.
+
+async function loadBrandAppearance() {
+    try {
+        const settings = await fetchJSON(
+            "content/branding.json"
+        );
+
+        applyBrandAppearance(settings);
+
+    } catch (error) {
+        console.warn(
+            "Using default brand appearance:",
+            error
+        );
+
+        applyBrandAppearance(brandDefaults);
+    }
+}
+
+loadBrandAppearance();
