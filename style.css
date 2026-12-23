@@ -511,3 +511,427 @@ summary:focus-visible {
         transition: none !important;
     }
 }
+
+
+
+
+
+/* ==========================================
+   EDITABLE BRAND APPEARANCE
+   Organically Booked
+   ========================================== */
+
+:root {
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "DM Sans", Arial, sans-serif;
+
+    --button-radius: 40px;
+    --hero-image-radius: 48% 48% 12px 12px;
+    --logo-size: 85px;
+
+    --brand-main-text: #25483e;
+    --brand-secondary-text: #637268;
+    --brand-accent-text: #368c7c;
+    --brand-button-text: #ffffff;
+    --brand-highlight-text: #25483e;
+    --brand-contact-text: #faf5e5;
+    --brand-card-text: #25483e;
+    --brand-card-muted: #637268;
+    --brand-secondary-bg-text: #25483e;
+}
+
+
+/* ==========================================
+   GLOBAL APPEARANCE
+   ========================================== */
+
+body {
+    background: var(--cream);
+    color: var(--brand-main-text);
+    font-family: var(--body-font);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--heading-font);
+}
+
+h1 em {
+    color: var(--brand-accent-text);
+}
+
+.intro,
+.muted {
+    color: var(--brand-secondary-text);
+}
+
+.eyebrow {
+    color: inherit;
+}
+
+::selection {
+    background: var(--gold);
+    color: var(--brand-highlight-text);
+}
+
+
+/* ==========================================
+   NAVIGATION AND LOGO
+   ========================================== */
+
+header {
+    background: var(--cream);
+    color: var(--brand-main-text);
+    border-bottom-color: var(--border);
+}
+
+.navbar {
+    min-height: max(
+        100px,
+        calc(var(--logo-size) + 15px)
+    );
+}
+
+.brand img {
+    width: var(--logo-size);
+    height: var(--logo-size);
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.nav-links {
+    color: var(--brand-main-text);
+}
+
+.nav-links a:hover {
+    color: var(--brand-accent-text);
+}
+
+#menu-button {
+    color: var(--brand-main-text);
+}
+
+html {
+    scroll-padding-top: max(
+        110px,
+        calc(var(--logo-size) + 25px)
+    );
+}
+
+
+/* ==========================================
+   BUTTON APPEARANCE
+   ========================================== */
+
+.button,
+.outline-button,
+.gold-button {
+    border-radius: var(--button-radius);
+    font-family: var(--body-font);
+}
+
+.button {
+    background: var(--dark);
+    color: var(--brand-button-text);
+}
+
+.button:hover,
+.nav-links .button:hover {
+    background: var(--dark);
+    color: var(--brand-button-text);
+    filter: brightness(0.94);
+}
+
+.outline-button {
+    border-color: var(--brand-main-text);
+    color: var(--brand-main-text);
+}
+
+.outline-button:hover {
+    background: var(--dark);
+    color: var(--brand-button-text);
+}
+
+.gold-button {
+    background: var(--gold);
+    color: var(--brand-highlight-text);
+}
+
+.gold-button:hover {
+    background: var(--gold);
+    color: var(--brand-highlight-text);
+    filter: brightness(0.94);
+}
+
+
+/* ==========================================
+   HOMEPAGE APPEARANCE
+   ========================================== */
+
+.hero {
+    background: var(--cream);
+    color: var(--brand-main-text);
+}
+
+.hero-art {
+    background: var(--sage);
+    border-color: var(--gold);
+    border-radius: var(--hero-image-radius);
+}
+
+.hero-art img {
+    object-fit: contain;
+}
+
+.hero-art img.custom-photo {
+    border-radius: var(--hero-image-radius);
+}
+
+html[data-hero-shape="circle"] .hero-art {
+    aspect-ratio: 1 / 1;
+    min-height: 0;
+    border-radius: 50%;
+}
+
+html[data-hero-shape="circle"]
+.hero-art img.custom-photo {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+html[data-hero-shape="square"] .hero-art {
+    border-radius: 0;
+}
+
+html[data-hero-shape="square"]
+.hero-art img.custom-photo {
+    border-radius: 0;
+}
+
+html[data-hero-shape="rounded"] .hero-art {
+    border-radius: 24px;
+}
+
+html[data-hero-shape="arch"] .hero-art {
+    border-radius: 48% 48% 12px 12px;
+}
+
+
+/* ==========================================
+   BRAND VALUES
+   ========================================== */
+
+.brand-strip {
+    background: var(--sage);
+    color: var(--brand-secondary-bg-text);
+}
+
+.strip-content {
+    color: var(--brand-secondary-bg-text);
+}
+
+
+/* ==========================================
+   ABOUT AND FOUNDER
+   ========================================== */
+
+#about {
+    color: var(--brand-main-text);
+}
+
+.about-art {
+    background: var(--dark);
+    color: var(--brand-contact-text);
+    font-family: var(--heading-font);
+}
+
+.text-link {
+    color: var(--brand-main-text);
+    border-bottom-color: var(--gold);
+}
+
+
+/* ==========================================
+   SERVICES AND PRICING
+   ========================================== */
+
+.services {
+    background: var(--white);
+    color: var(--brand-card-text);
+}
+
+.services .section-heading p {
+    color: var(--brand-card-muted);
+}
+
+.service-card {
+    background: var(--cream);
+    color: var(--brand-main-text);
+    border-top-color: var(--gold);
+}
+
+.service-card p {
+    color: var(--brand-secondary-text);
+}
+
+.service-price {
+    color: var(--brand-main-text);
+}
+
+
+/* ==========================================
+   CLIENT TESTIMONIALS
+   ========================================== */
+
+.testimonials {
+    background: var(--sage);
+    color: var(--brand-secondary-bg-text);
+}
+
+.review-card {
+    background: var(--cream);
+    color: var(--brand-main-text);
+    border-color: var(--border);
+}
+
+.review-card blockquote {
+    font-family: var(--heading-font);
+    color: var(--brand-main-text);
+}
+
+.review-card small {
+    color: var(--brand-secondary-text);
+}
+
+
+/* ==========================================
+   FREQUENTLY ASKED QUESTIONS
+   ========================================== */
+
+.faq-section {
+    background: var(--cream);
+    color: var(--brand-main-text);
+}
+
+details {
+    border-bottom-color: var(--border);
+}
+
+details p {
+    color: var(--brand-secondary-text);
+}
+
+summary::marker {
+    color: var(--brand-main-text);
+}
+
+
+/* ==========================================
+   ANNOUNCEMENTS
+   ========================================== */
+
+.announcement {
+    background: var(--dark);
+    color: var(--brand-contact-text);
+}
+
+
+/* ==========================================
+   CONTACT AND SOCIAL MEDIA
+   ========================================== */
+
+.contact {
+    background: var(--dark);
+    color: var(--brand-contact-text);
+}
+
+.contact h2,
+.contact p,
+.contact-details,
+.social-links {
+    color: var(--brand-contact-text);
+}
+
+.contact .gold-button {
+    background: var(--gold);
+    color: var(--brand-highlight-text);
+}
+
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+footer {
+    background: var(--cream);
+    color: var(--brand-main-text);
+}
+
+
+/* ==========================================
+   ACCESSIBILITY
+   ========================================== */
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 5px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVENESS
+   ========================================== */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        background: var(--cream);
+        color: var(--brand-main-text);
+        border-bottom-color: var(--border);
+    }
+
+    .brand img {
+        width: min(var(--logo-size), 90px);
+        height: min(var(--logo-size), 90px);
+    }
+
+    .navbar {
+        min-height: max(
+            90px,
+            calc(min(var(--logo-size), 90px) + 15px)
+        );
+    }
+
+    .hero-art {
+        border-radius: var(--hero-image-radius);
+    }
+
+    html[data-hero-shape="circle"] .hero-art {
+        min-height: 0;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+
+/* ==========================================
+   REDUCED MOTION
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}

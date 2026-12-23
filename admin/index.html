@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
+
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -23,6 +23,7 @@
             font-family: Arial, sans-serif;
         }
     </style>
+
 </head>
 
 <body>
@@ -31,481 +32,1391 @@
 
 <script>
 
-    CMS.registerPreviewStyle("/style.css");
-
-    CMS.registerPreviewStyle(`
-        body {
-            background: #faf5e5;
-            padding: 24px;
-        }
-
-        .ob-preview {
-            color: #25483e;
-            font-family: Arial, sans-serif;
-            overflow-wrap: anywhere;
-        }
-
-        .ob-preview .preview-panel {
-            background: #ffffff;
-            padding: 28px;
-            border-radius: 12px;
-            border: 1px solid #dddccb;
-            margin-bottom: 20px;
-        }
-
-        .ob-preview .preview-label {
-            color: #368c7c;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 20px;
-        }
-
-        .ob-preview h1 {
-            font-size: 38px;
-        }
-
-        .ob-preview h2 {
-            font-size: 28px;
-        }
-
-        .ob-preview img {
-            max-width: 100%;
-            max-height: 280px;
-            object-fit: contain;
-            margin: 20px auto;
-            border-radius: 8px;
-        }
-
-        .ob-preview .preview-item {
-            background: #faf5e5;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-        }
-
-        .ob-preview .preview-note {
-            color: #637268;
-            font-size: 13px;
-            font-style: italic;
-        }
-
-        .ob-preview .preview-search {
-            color: #1a0dab;
-            font-size: 21px;
-            margin-bottom: 8px;
-        }
-    `, { raw: true });
-
-    function makePreview(category) {
-
-        return createClass({
-
-            render: function() {
-
-                const data = this.props.entry
-                    .get("data")
-                    .toJS();
-
-                const h = window.h;
-
-                const photo = (path, alt) => {
-                    if (!path) return null;
-
-                    return h("img", {
-                        src: String(
-                            this.props.getAsset(path)
-                        ),
-                        alt: alt || ""
-                    });
-                };
-
-                const panel = (label, children) =>
-                    h(
-                        "div",
-                        { className: "preview-panel" },
-                        h(
-                            "p",
-                            { className: "preview-label" },
-                            label
-                        ),
-                        ...children
-                    );
-
-                const note = message =>
-                    h(
-                        "p",
-                        { className: "preview-note" },
-                        message
-                    );
-
-                const button = label =>
-                    h(
-                        "span",
-                        { className: "button" },
-                        label || "Learn More"
-                    );
-
-                let content;
-
-                // HOMEPAGE PREVIEW
-
-                if (category === "homepage") {
-
-                    content = panel("Homepage Preview", [
-
-                        photo(
-                            data.heroImage,
-                            "Organically Booked"
-                        ),
-
-                        h(
-                            "p",
-                            { className: "eyebrow" },
-                            data.heroEyebrow
-                        ),
-
-                        h(
-                            "h1",
-                            {},
-                            data.heroTitle,
-                            h("em", {}, data.heroAccent)
-                        ),
-
-                        h("p", {}, data.heroDescription),
-
-                        button(data.heroButtonText),
-
-                        h(
-                            "div",
-                            { style: { marginTop: "25px" } },
-
-                            ...(data.brandValues || []).map(
-                                (value, i) =>
-                                    h(
-                                        "p",
-                                        { key: i },
-                                        "✦ " + value
-                                    )
-                            )
-                        )
-                    ]);
-                }
-
-                // ABOUT AND FOUNDER PREVIEW
-
-                if (category === "about") {
-
-                    content = panel("About & Founder", [
-
-                        photo(
-                            data.founderImage,
-                            data.founderName
-                        ),
-
-                        h("h2", {}, data.aboutTitle),
-
-                        h("h3", {}, data.founderName),
-
-                        h("p", {}, data.founderTitle),
-
-                        h("p", {}, data.aboutDescription)
-                    ]);
-                }
-
-                // SERVICES PREVIEW
-
-                if (category === "services") {
-
-                    content = panel("Services & Pricing", [
-
-                        h("h2", {}, data.servicesTitle),
-
-                        h(
-                            "p",
-                            {},
-                            data.servicesDescription
-                        ),
-
-                        ...(data.services || []).map(
-                            (service, i) =>
-                                h(
-                                    "div",
-                                    {
-                                        key: i,
-                                        className: "preview-item"
-                                    },
-
-                                    photo(
-                                        service.image,
-                                        service.name
-                                    ),
-
-                                    h("h3", {}, service.name),
-
-                                    h(
-                                        "p",
-                                        {},
-                                        service.description
-                                    ),
-
-                                    h(
-                                        "p",
-                                        {},
-                                        h(
-                                            "strong",
-                                            {},
-                                            service.price
-                                        )
-                                    ),
-
-                                    button(service.buttonText)
-                                )
-                        ),
-
-                        !(data.services || []).length
-                            ? note("No services added yet.")
-                            : null
-                    ]);
-                }
-
-                // TESTIMONIALS PREVIEW
-
-                if (category === "testimonials") {
-
-                    content = panel("Testimonials", [
-
-                        h(
-                            "h2",
-                            {},
-                            data.testimonialsTitle
-                        ),
-
-                        ...(data.testimonials || []).map(
-                            (review, i) =>
-                                h(
-                                    "div",
-                                    {
-                                        key: i,
-                                        className: "preview-item"
-                                    },
-
-                                    h(
-                                        "blockquote",
-                                        {},
-                                        "“" + review.quote + "”"
-                                    ),
-
-                                    h("p", {}, review.name),
-
-                                    h(
-                                        "small",
-                                        {},
-                                        review.business
-                                    )
-                                )
-                        ),
-
-                        !(data.testimonials || []).length
-                            ? note(
-                                "This section is hidden on your website until testimonials are added."
-                            )
-                            : null
-                    ]);
-                }
-
-                // FAQ PREVIEW
-
-                if (category === "faq") {
-
-                    content = panel("FAQs", [
-
-                        h("h2", {}, data.faqTitle),
-
-                        ...(data.faqs || []).map(
-                            (faq, i) =>
-                                h(
-                                    "details",
-                                    {
-                                        key: i,
-                                        open: true
-                                    },
-
-                                    h(
-                                        "summary",
-                                        {},
-                                        faq.question
-                                    ),
-
-                                    h("p", {}, faq.answer)
-                                )
-                        ),
-
-                        !(data.faqs || []).length
-                            ? note(
-                                "This section is hidden until questions are added."
-                            )
-                            : null
-                    ]);
-                }
-
-                // ANNOUNCEMENTS PREVIEW
-
-                if (category === "announcements") {
-
-                    content = panel("Announcement Banner", [
-
-                        data.announcementEnabled &&
-                        data.announcementText
-
-                            ? h(
-                                "div",
-                                { className: "announcement" },
-                                data.announcementText
-                            )
-
-                            : note(
-                                "Your announcement banner is currently hidden."
-                            )
-                    ]);
-                }
-
-                // CONTACT PREVIEW
-
-                if (category === "contact") {
-
-                    const socials = [
-                        ["Instagram", data.instagram],
-                        ["Facebook", data.facebook],
-                        ["LinkedIn", data.linkedin],
-                        ["TikTok", data.tiktok]
-                    ];
-
-                    content = panel("Contact & Social Media", [
-
-                        h("h2", {}, data.contactTitle),
-
-                        h("p", {}, data.contactDescription),
-
-                        data.bookingUrl || data.email
-                            ? button(data.bookingButtonText)
-                            : null,
-
-                        h("p", {}, data.email),
-
-                        h("p", {}, data.phone),
-
-                        h("p", {}, data.location),
-
-                        ...socials
-                            .filter(item => item[1])
-                            .map(([name, url]) =>
-                                h(
-                                    "p",
-                                    { key: name },
-                                    name + ": " + url
-                                )
-                            )
-                    ]);
-                }
-
-                // BUSINESS AND SEO PREVIEW
-
-                if (category === "settings") {
-
-                    content = panel("Business & SEO", [
-
-                        h("h2", {}, data.businessName),
-
-                        h(
-                            "p",
-                            {},
-                            "Illustrative search result:"
-                        ),
-
-                        h(
-                            "div",
-                            { className: "preview-item" },
-
-                            h(
-                                "small",
-                                {},
-                                "organicallybooked.com"
-                            ),
-
-                            h(
-                                "div",
-                                { className: "preview-search" },
-                                data.seoTitle
-                            ),
-
-                            h("p", {}, data.seoDescription)
-                        ),
-
-                        h(
-                            "p",
-                            {},
-                            "© " +
-                            new Date().getFullYear() +
-                            " " +
-                            data.businessName +
-                            " — " +
-                            data.footerText
-                        )
-                    ]);
-                }
-
-                return h(
-                    "div",
-                    { className: "ob-preview" },
-                    content
-                );
-            }
-        });
+// ==========================================
+// ORGANICALLY BOOKED MANAGEMENT DASHBOARD
+// ==========================================
+
+CMS.registerPreviewStyle("/style.css");
+
+CMS.registerPreviewStyle(
+    "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+);
+
+CMS.registerPreviewStyle(`
+    body {
+        background: #faf5e5;
+        padding: 24px;
     }
 
-    // REGISTER ALL EIGHT PREVIEWS
+    .ob-preview {
+        color: #25483e;
+        font-family: "DM Sans", Arial, sans-serif;
+        overflow-wrap: anywhere;
+    }
 
-    CMS.registerPreviewTemplate(
-        "homepage_content",
-        makePreview("homepage")
-    );
+    .ob-preview .preview-panel {
+        background: #ffffff;
+        padding: 28px;
+        border-radius: 12px;
+        border: 1px solid #dddccb;
+        margin-bottom: 20px;
+    }
 
-    CMS.registerPreviewTemplate(
-        "about_content",
-        makePreview("about")
-    );
+    .ob-preview .preview-label {
+        color: #368c7c;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
 
-    CMS.registerPreviewTemplate(
-        "services_content",
-        makePreview("services")
-    );
+    .ob-preview h1 {
+        font-size: 38px;
+    }
 
-    CMS.registerPreviewTemplate(
-        "testimonials_content",
-        makePreview("testimonials")
-    );
+    .ob-preview h2 {
+        font-size: 28px;
+    }
 
-    CMS.registerPreviewTemplate(
-        "faq_content",
-        makePreview("faq")
-    );
+    .ob-preview img {
+        max-width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+        margin: 20px auto;
+        border-radius: 8px;
+    }
 
-    CMS.registerPreviewTemplate(
-        "announcements_content",
-        makePreview("announcements")
-    );
+    .ob-preview .preview-item {
+        background: #faf5e5;
+        padding: 20px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+    }
 
-    CMS.registerPreviewTemplate(
-        "contact_content",
-        makePreview("contact")
-    );
+    .ob-preview .preview-note {
+        color: #637268;
+        font-size: 13px;
+        font-style: italic;
+    }
 
-    CMS.registerPreviewTemplate(
-        "settings_content",
-        makePreview("settings")
+    .ob-preview .preview-search {
+        color: #1a0dab;
+        font-size: 21px;
+        margin-bottom: 8px;
+    }
+`, { raw: true });
+
+
+// ==========================================
+// GENERAL CATEGORY PREVIEWS
+// ==========================================
+
+function makePreview(category) {
+
+    return createClass({
+
+        render: function() {
+
+            const data = this.props.entry
+                .get("data")
+                .toJS();
+
+            const h = window.h;
+
+            const photo = (path, alt) => {
+
+                if (!path) return null;
+
+                return h("img", {
+                    src: String(
+                        this.props.getAsset(path)
+                    ),
+                    alt: alt || ""
+                });
+            };
+
+            const panel = (label, children) =>
+                h(
+                    "div",
+                    { className: "preview-panel" },
+
+                    h(
+                        "p",
+                        { className: "preview-label" },
+                        label
+                    ),
+
+                    ...children
+                );
+
+            const note = message =>
+                h(
+                    "p",
+                    { className: "preview-note" },
+                    message
+                );
+
+            const button = label =>
+                h(
+                    "span",
+                    { className: "button" },
+                    label || "Learn More"
+                );
+
+            let content;
+
+
+// ==========================================
+// 1. HOMEPAGE
+// ==========================================
+
+            if (category === "homepage") {
+
+                content = panel("Homepage Preview", [
+
+                    photo(
+                        data.heroImage,
+                        "Organically Booked"
+                    ),
+
+                    h(
+                        "p",
+                        { className: "eyebrow" },
+                        data.heroEyebrow
+                    ),
+
+                    h(
+                        "h1",
+                        {},
+                        data.heroTitle,
+                        h("em", {}, data.heroAccent)
+                    ),
+
+                    h("p", {}, data.heroDescription),
+
+                    button(data.heroButtonText),
+
+                    h(
+                        "div",
+                        {
+                            style: {
+                                marginTop: "25px"
+                            }
+                        },
+
+                        ...(data.brandValues || []).map(
+                            (value, i) =>
+                                h(
+                                    "p",
+                                    { key: i },
+                                    "✦ " + value
+                                )
+                        )
+                    )
+                ]);
+            }
+
+
+// ==========================================
+// 2. ABOUT AND FOUNDER
+// ==========================================
+
+            if (category === "about") {
+
+                content = panel("About & Founder", [
+
+                    photo(
+                        data.founderImage,
+                        data.founderName
+                    ),
+
+                    h("h2", {}, data.aboutTitle),
+
+                    h("h3", {}, data.founderName),
+
+                    h("p", {}, data.founderTitle),
+
+                    h("p", {}, data.aboutDescription)
+                ]);
+            }
+
+
+// ==========================================
+// 3. SERVICES AND PRICING
+// ==========================================
+
+            if (category === "services") {
+
+                content = panel("Services & Pricing", [
+
+                    h("h2", {}, data.servicesTitle),
+
+                    h(
+                        "p",
+                        {},
+                        data.servicesDescription
+                    ),
+
+                    ...(data.services || []).map(
+                        (service, i) =>
+                            h(
+                                "div",
+                                {
+                                    key: i,
+                                    className: "preview-item"
+                                },
+
+                                photo(
+                                    service.image,
+                                    service.name
+                                ),
+
+                                h("h3", {}, service.name),
+
+                                h(
+                                    "p",
+                                    {},
+                                    service.description
+                                ),
+
+                                h(
+                                    "p",
+                                    {},
+                                    h(
+                                        "strong",
+                                        {},
+                                        service.price
+                                    )
+                                ),
+
+                                button(service.buttonText)
+                            )
+                    ),
+
+                    !(data.services || []).length
+                        ? note("No services added yet.")
+                        : null
+                ]);
+            }
+
+
+// ==========================================
+// 4. TESTIMONIALS
+// ==========================================
+
+            if (category === "testimonials") {
+
+                content = panel("Testimonials", [
+
+                    h(
+                        "h2",
+                        {},
+                        data.testimonialsTitle
+                    ),
+
+                    ...(data.testimonials || []).map(
+                        (review, i) =>
+                            h(
+                                "div",
+                                {
+                                    key: i,
+                                    className: "preview-item"
+                                },
+
+                                h(
+                                    "blockquote",
+                                    {},
+                                    "“" + review.quote + "”"
+                                ),
+
+                                h("p", {}, review.name),
+
+                                h(
+                                    "small",
+                                    {},
+                                    review.business
+                                )
+                            )
+                    ),
+
+                    !(data.testimonials || []).length
+                        ? note(
+                            "This section is hidden on your website until testimonials are added."
+                        )
+                        : null
+                ]);
+            }
+
+
+// ==========================================
+// 5. FREQUENTLY ASKED QUESTIONS
+// ==========================================
+
+            if (category === "faq") {
+
+                content = panel("FAQs", [
+
+                    h("h2", {}, data.faqTitle),
+
+                    ...(data.faqs || []).map(
+                        (faq, i) =>
+                            h(
+                                "details",
+                                {
+                                    key: i,
+                                    open: true
+                                },
+
+                                h(
+                                    "summary",
+                                    {},
+                                    faq.question
+                                ),
+
+                                h("p", {}, faq.answer)
+                            )
+                    ),
+
+                    !(data.faqs || []).length
+                        ? note(
+                            "This section is hidden until questions are added."
+                        )
+                        : null
+                ]);
+            }
+
+
+// ==========================================
+// 6. ANNOUNCEMENTS
+// ==========================================
+
+            if (category === "announcements") {
+
+                content = panel("Announcement Banner", [
+
+                    data.announcementEnabled &&
+                    data.announcementText
+
+                        ? h(
+                            "div",
+                            { className: "announcement" },
+                            data.announcementText
+                        )
+
+                        : note(
+                            "Your announcement banner is currently hidden."
+                        )
+                ]);
+            }
+
+
+// ==========================================
+// 7. CONTACT AND SOCIAL MEDIA
+// ==========================================
+
+            if (category === "contact") {
+
+                const socials = [
+                    ["Instagram", data.instagram],
+                    ["Facebook", data.facebook],
+                    ["LinkedIn", data.linkedin],
+                    ["TikTok", data.tiktok]
+                ];
+
+                content = panel("Contact & Social Media", [
+
+                    h("h2", {}, data.contactTitle),
+
+                    h("p", {}, data.contactDescription),
+
+                    data.bookingUrl || data.email
+                        ? button(data.bookingButtonText)
+                        : null,
+
+                    h("p", {}, data.email),
+
+                    h("p", {}, data.phone),
+
+                    h("p", {}, data.location),
+
+                    ...socials
+                        .filter(item => item[1])
+                        .map(([name, url]) =>
+                            h(
+                                "p",
+                                { key: name },
+                                name + ": " + url
+                            )
+                        )
+                ]);
+            }
+
+
+// ==========================================
+// 8. BUSINESS AND SEO SETTINGS
+// ==========================================
+
+            if (category === "settings") {
+
+                content = panel("Business & SEO", [
+
+                    h("h2", {}, data.businessName),
+
+                    h(
+                        "p",
+                        {},
+                        "Illustrative search result:"
+                    ),
+
+                    h(
+                        "div",
+                        { className: "preview-item" },
+
+                        h(
+                            "small",
+                            {},
+                            "organicallybooked.com"
+                        ),
+
+                        h(
+                            "div",
+                            { className: "preview-search" },
+                            data.seoTitle
+                        ),
+
+                        h("p", {}, data.seoDescription)
+                    ),
+
+                    h(
+                        "p",
+                        {},
+                        "© " +
+                        new Date().getFullYear() +
+                        " " +
+                        data.businessName +
+                        " — " +
+                        data.footerText
+                    )
+                ]);
+            }
+
+            return h(
+                "div",
+                { className: "ob-preview" },
+                content
+            );
+        }
+    });
+}
+
+
+// ==========================================
+// REGISTER EXISTING EIGHT CATEGORY PREVIEWS
+// ==========================================
+
+CMS.registerPreviewTemplate(
+    "homepage_content",
+    makePreview("homepage")
+);
+
+CMS.registerPreviewTemplate(
+    "about_content",
+    makePreview("about")
+);
+
+CMS.registerPreviewTemplate(
+    "services_content",
+    makePreview("services")
+);
+
+CMS.registerPreviewTemplate(
+    "testimonials_content",
+    makePreview("testimonials")
+);
+
+CMS.registerPreviewTemplate(
+    "faq_content",
+    makePreview("faq")
+);
+
+CMS.registerPreviewTemplate(
+    "announcements_content",
+    makePreview("announcements")
+);
+
+CMS.registerPreviewTemplate(
+    "contact_content",
+    makePreview("contact")
+);
+
+CMS.registerPreviewTemplate(
+    "settings_content",
+    makePreview("settings")
+);
+
+
+// ==========================================
+// 9. BRAND APPEARANCE
+// ==========================================
+
+const appearanceDefaults = {
+
+    backgroundColor: "#faf5e5",
+    primaryColor: "#25483e",
+    accentColor: "#368c7c",
+    highlightColor: "#d4aa38",
+    secondaryBackgroundColor: "#e5e9d5",
+    cardBackgroundColor: "#ffffff",
+    mutedTextColor: "#637268",
+    oliveColor: "#87934e",
+    borderColor: "#dddccb",
+
+    headingFont: "Playfair Display",
+    bodyFont: "DM Sans",
+
+    buttonStyle: "rounded",
+    heroImageShape: "arch",
+
+    navigationLogo: "/images/logo.webp.jpg",
+    favicon: "/images/logo.webp.jpg",
+    logoSize: 85
+};
+
+
+// ==========================================
+// COLOR VALIDATION AND READABILITY
+// ==========================================
+
+function previewColor(value, fallback) {
+
+    return typeof value === "string" &&
+        /^#[0-9a-fA-F]{6}$/.test(value)
+        ? value
+        : fallback;
+}
+
+function previewLuminance(hex) {
+
+    const rgb = hex.slice(1)
+        .match(/.{2}/g)
+        .map(value => parseInt(value, 16) / 255)
+        .map(value =>
+            value <= 0.04045
+                ? value / 12.92
+                : Math.pow(
+                    (value + 0.055) / 1.055,
+                    2.4
+                )
+        );
+
+    return (
+        0.2126 * rgb[0] +
+        0.7152 * rgb[1] +
+        0.0722 * rgb[2]
     );
+}
+
+function previewContrast(first, second) {
+
+    const a = previewLuminance(first);
+    const b = previewLuminance(second);
+
+    return (
+        (Math.max(a, b) + 0.05) /
+        (Math.min(a, b) + 0.05)
+    );
+}
+
+function previewReadable(preferred, background) {
+
+    if (
+        previewContrast(preferred, background) >= 4.5
+    ) {
+        return preferred;
+    }
+
+    return previewContrast("#000000", background) >
+        previewContrast("#ffffff", background)
+        ? "#000000"
+        : "#ffffff";
+}
+
+
+// ==========================================
+// INTERACTIVE BRAND APPEARANCE PREVIEW
+// ==========================================
+
+const AppearancePreview = createClass({
+
+    render: function() {
+
+        const h = window.h;
+
+        const data = {
+            ...appearanceDefaults,
+            ...this.props.entry.get("data").toJS()
+        };
+
+        const colorKeys = [
+            "backgroundColor",
+            "primaryColor",
+            "accentColor",
+            "highlightColor",
+            "secondaryBackgroundColor",
+            "cardBackgroundColor",
+            "mutedTextColor",
+            "oliveColor",
+            "borderColor"
+        ];
+
+        colorKeys.forEach(key => {
+
+            data[key] = previewColor(
+                data[key],
+                appearanceDefaults[key]
+            );
+        });
+
+
+// ==========================================
+// FONT OPTIONS
+// ==========================================
+
+        const fonts = {
+
+            "Playfair Display":
+                '"Playfair Display", Georgia, serif',
+
+            "DM Sans":
+                '"DM Sans", Arial, sans-serif',
+
+            "Georgia":
+                "Georgia, serif",
+
+            "Arial":
+                "Arial, sans-serif"
+        };
+
+        const headingFont =
+            fonts[data.headingFont] ||
+            fonts["Playfair Display"];
+
+        const bodyFont =
+            fonts[data.bodyFont] ||
+            fonts["DM Sans"];
+
+
+// ==========================================
+// BUTTON AND IMAGE SHAPES
+// ==========================================
+
+        const buttonShapes = {
+            rounded: "40px",
+            soft: "10px",
+            square: "0px"
+        };
+
+        const imageShapes = {
+            arch: "48% 48% 12px 12px",
+            rounded: "24px",
+            circle: "50%",
+            square: "0px"
+        };
+
+        const buttonRadius =
+            buttonShapes[data.buttonStyle] ||
+            buttonShapes.rounded;
+
+        const imageRadius =
+            imageShapes[data.heroImageShape] ||
+            imageShapes.arch;
+
+
+// ==========================================
+// CONTRAST-AWARE COLORS
+// ==========================================
+
+        const mainText = previewReadable(
+            data.primaryColor,
+            data.backgroundColor
+        );
+
+        const accentText = previewReadable(
+            data.accentColor,
+            data.backgroundColor
+        );
+
+        const mutedText = previewReadable(
+            data.mutedTextColor,
+            data.backgroundColor
+        );
+
+        const buttonText = previewReadable(
+            "#ffffff",
+            data.primaryColor
+        );
+
+        const goldText = previewReadable(
+            data.primaryColor,
+            data.highlightColor
+        );
+
+        const secondaryText = previewReadable(
+            data.primaryColor,
+            data.secondaryBackgroundColor
+        );
+
+        const cardText = previewReadable(
+            data.primaryColor,
+            data.cardBackgroundColor
+        );
+
+        const cardMuted = previewReadable(
+            data.mutedTextColor,
+            data.cardBackgroundColor
+        );
+
+        const darkSectionText = previewReadable(
+            data.backgroundColor,
+            data.primaryColor
+        );
+
+
+// ==========================================
+// LOGO AND FAVICON
+// ==========================================
+
+        const logoSize = Math.min(
+            120,
+            Math.max(
+                50,
+                Number(data.logoSize) || 85
+            )
+        );
+
+        const asset = path => {
+
+            if (!path) return "";
+
+            try {
+                return String(
+                    this.props.getAsset(path)
+                );
+            } catch {
+                return "";
+            }
+        };
+
+        const logo = asset(
+            data.navigationLogo ||
+            appearanceDefaults.navigationLogo
+        );
+
+        const favicon = asset(
+            data.favicon ||
+            appearanceDefaults.favicon
+        );
+
+
+// ==========================================
+// REUSABLE PREVIEW COMPONENTS
+// ==========================================
+
+        const heading = (tag, value, color, size) =>
+            h(
+                tag,
+                {
+                    style: {
+                        fontFamily: headingFont,
+                        color: color,
+                        fontSize: size,
+                        lineHeight: "1.2",
+                        margin: "0 0 16px"
+                    }
+                },
+                value
+            );
+
+        const sampleButton = (
+            label,
+            background,
+            foreground
+        ) =>
+            h(
+                "span",
+                {
+                    style: {
+                        display: "inline-block",
+                        background: background,
+                        color: foreground,
+                        borderRadius: buttonRadius,
+                        padding: "12px 20px",
+                        fontFamily: bodyFont,
+                        fontSize: "13px",
+                        fontWeight: "600",
+                        margin: "5px"
+                    }
+                },
+                label
+            );
+
+
+// ==========================================
+// BRAND PALETTE
+// ==========================================
+
+        const palette = [
+
+            ["Background", data.backgroundColor],
+
+            ["Primary", data.primaryColor],
+
+            ["Accent", data.accentColor],
+
+            ["Highlight", data.highlightColor],
+
+            [
+                "Secondary Background",
+                data.secondaryBackgroundColor
+            ],
+
+            ["Card Background", data.cardBackgroundColor],
+
+            ["Secondary Text", data.mutedTextColor],
+
+            ["Botanical", data.oliveColor],
+
+            ["Border", data.borderColor]
+        ];
+
+
+// ==========================================
+// READABILITY CHECKS
+// ==========================================
+
+        const contrastChecks = [
+
+            [
+                "Main text",
+                data.primaryColor,
+                data.backgroundColor
+            ],
+
+            [
+                "Accent text",
+                data.accentColor,
+                data.backgroundColor
+            ],
+
+            [
+                "Secondary text",
+                data.mutedTextColor,
+                data.backgroundColor
+            ],
+
+            [
+                "Primary button",
+                "#ffffff",
+                data.primaryColor
+            ],
+
+            [
+                "Highlight button",
+                data.primaryColor,
+                data.highlightColor
+            ],
+
+            [
+                "Contact section",
+                data.backgroundColor,
+                data.primaryColor
+            ],
+
+            [
+                "Card text",
+                data.primaryColor,
+                data.cardBackgroundColor
+            ]
+        ];
+
+
+// ==========================================
+// RENDER COMPLETE BRAND PREVIEW
+// ==========================================
+
+        return h(
+            "div",
+            {
+                style: {
+                    background: data.backgroundColor,
+                    color: mainText,
+                    fontFamily: bodyFont,
+                    padding: "22px",
+                    borderRadius: "12px",
+                    overflowWrap: "anywhere"
+                }
+            },
+
+
+// PREVIEW TITLE
+
+            heading(
+                "h2",
+                "Brand Appearance Preview",
+                mainText,
+                "25px"
+            ),
+
+            h(
+                "p",
+                {
+                    style: {
+                        color: mutedText,
+                        fontSize: "13px"
+                    }
+                },
+                "Changes appear here before publishing."
+            ),
+
+
+// BROWSER TAB PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        background:
+                            data.cardBackgroundColor,
+
+                        color: cardText,
+
+                        border:
+                            "1px solid " +
+                            data.borderColor,
+
+                        padding: "10px 14px",
+                        borderRadius: "8px",
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        marginBottom: "18px",
+                        fontSize: "12px"
+                    }
+                },
+
+                favicon
+                    ? h("img", {
+                        src: favicon,
+                        alt: "Browser tab icon",
+                        style: {
+                            width: "18px",
+                            height: "18px",
+                            objectFit: "contain"
+                        }
+                    })
+                    : null,
+
+                "Organically Booked"
+            ),
+
+
+// NAVIGATION PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        flexWrap: "wrap",
+                        gap: "10px",
+                        padding: "10px",
+
+                        borderBottom:
+                            "1px solid " +
+                            data.borderColor
+                    }
+                },
+
+                logo
+                    ? h("img", {
+                        src: logo,
+                        alt: "Navigation logo",
+                        style: {
+                            width: logoSize + "px",
+                            height: logoSize + "px",
+                            objectFit: "contain",
+                            borderRadius: "50%"
+                        }
+                    })
+                    : null,
+
+                h(
+                    "span",
+                    {
+                        style: {
+                            fontSize: "12px",
+                            fontWeight: "600"
+                        }
+                    },
+                    "Home · About · Services"
+                )
+            ),
+
+
+// HOMEPAGE PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        padding: "30px 0"
+                    }
+                },
+
+                h(
+                    "p",
+                    {
+                        style: {
+                            fontSize: "10px",
+                            letterSpacing: "2px",
+                            fontWeight: "700"
+                        }
+                    },
+                    "WELCOME TO ORGANICALLY BOOKED"
+                ),
+
+                heading(
+                    "h1",
+                    "Real connections.",
+                    mainText,
+                    "38px"
+                ),
+
+                h(
+                    "h1",
+                    {
+                        style: {
+                            fontFamily: headingFont,
+                            fontStyle: "italic",
+                            fontSize: "36px",
+                            lineHeight: "1.2",
+                            color: accentText,
+                            marginBottom: "20px"
+                        }
+                    },
+                    "Meaningful growth."
+                ),
+
+                h(
+                    "p",
+                    {
+                        style: {
+                            color: mutedText,
+                            fontSize: "15px",
+                            lineHeight: "1.7"
+                        }
+                    },
+                    "Building meaningful connections through a thoughtful, authentic and personalized approach."
+                ),
+
+                sampleButton(
+                    "Explore Our Services",
+                    data.primaryColor,
+                    buttonText
+                ),
+
+                sampleButton(
+                    "Connect With Us",
+                    data.highlightColor,
+                    goldText
+                )
+            ),
+
+
+// IMAGE SHAPE PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        background:
+                            data.secondaryBackgroundColor,
+
+                        border:
+                            "1px solid " +
+                            data.highlightColor,
+
+                        borderRadius: imageRadius,
+                        padding: "30px",
+                        width: "100%",
+                        maxWidth: "320px",
+                        minHeight: "220px",
+
+                        aspectRatio:
+                            data.heroImageShape === "circle"
+                                ? "1 / 1"
+                                : "auto",
+
+                        display: "grid",
+                        placeItems: "center",
+                        margin: "0 auto 25px",
+                        overflow: "hidden",
+                        boxSizing: "border-box"
+                    }
+                },
+
+                logo
+                    ? h("img", {
+                        src: logo,
+                        alt: "Image shape demonstration",
+                        style: {
+                            width: "180px",
+                            maxWidth: "100%",
+                            borderRadius: "50%"
+                        }
+                    })
+                    : null
+            ),
+
+
+// BRAND VALUES PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        background:
+                            data.secondaryBackgroundColor,
+
+                        color: secondaryText,
+                        padding: "18px",
+                        textAlign: "center",
+                        fontSize: "13px",
+                        fontWeight: "600",
+                        borderRadius: "8px",
+                        marginBottom: "20px"
+                    }
+                },
+
+                "✦ Authentic Connections · Intentional Growth"
+            ),
+
+
+// SERVICES PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        background:
+                            data.cardBackgroundColor,
+
+                        color: cardText,
+
+                        borderTop:
+                            "4px solid " +
+                            data.highlightColor,
+
+                        borderRadius: "12px",
+                        padding: "25px",
+                        marginBottom: "20px"
+                    }
+                },
+
+                heading(
+                    "h2",
+                    "Our Services",
+                    cardText,
+                    "28px"
+                ),
+
+                h(
+                    "p",
+                    {
+                        style: {
+                            color: cardMuted
+                        }
+                    },
+                    "Discover how we can work together."
+                ),
+
+                sampleButton(
+                    "Learn More",
+                    data.primaryColor,
+                    buttonText
+                )
+            ),
+
+
+// CONTACT PREVIEW
+
+            h(
+                "div",
+                {
+                    style: {
+                        background: data.primaryColor,
+                        color: darkSectionText,
+                        textAlign: "center",
+                        padding: "25px",
+                        borderRadius: "12px",
+                        marginBottom: "25px"
+                    }
+                },
+
+                heading(
+                    "h2",
+                    "Ready to make a connection?",
+                    darkSectionText,
+                    "26px"
+                ),
+
+                sampleButton(
+                    "Connect With Us",
+                    data.highlightColor,
+                    goldText
+                )
+            ),
+
+
+// BRAND COLOR PALETTE
+
+            heading(
+                "h2",
+                "Your Brand Palette",
+                mainText,
+                "24px"
+            ),
+
+            h(
+                "div",
+                {
+                    style: {
+                        display: "grid",
+
+                        gridTemplateColumns:
+                            "repeat(auto-fit, minmax(100px, 1fr))",
+
+                        gap: "12px",
+                        marginBottom: "25px"
+                    }
+                },
+
+                ...palette.map(([label, color]) =>
+                    h(
+                        "div",
+                        {
+                            key: label,
+                            style: {
+                                fontSize: "11px"
+                            }
+                        },
+
+                        h("div", {
+                            style: {
+                                height: "45px",
+                                background: color,
+                                borderRadius: "8px",
+
+                                border:
+                                    "1px solid " +
+                                    data.borderColor,
+
+                                marginBottom: "6px"
+                            }
+                        }),
+
+                        h("strong", {}, label),
+
+                        h(
+                            "div",
+                            {},
+                            color.toUpperCase()
+                        )
+                    )
+                )
+            ),
+
+
+// READABILITY REPORT
+
+            heading(
+                "h2",
+                "Readability Check",
+                mainText,
+                "24px"
+            ),
+
+            ...contrastChecks.map(
+                ([label, foreground, background]) => {
+
+                    const ratio = previewContrast(
+                        foreground,
+                        background
+                    );
+
+                    const passes = ratio >= 4.5;
+
+                    return h(
+                        "div",
+                        {
+                            key: label,
+                            style: {
+                                padding: "12px",
+                                marginBottom: "8px",
+                                borderRadius: "6px",
+
+                                background: passes
+                                    ? "#e8f5e9"
+                                    : "#fff4d6",
+
+                                color: "#24352b",
+                                fontSize: "12px"
+                            }
+                        },
+
+                        h(
+                            "strong",
+                            {},
+                            label + ": "
+                        ),
+
+                        ratio.toFixed(2) + ":1",
+
+                        passes
+                            ? " — Good contrast"
+                            : " — Automatic text adjustment"
+                    );
+                }
+            ),
+
+            h(
+                "p",
+                {
+                    style: {
+                        fontSize: "12px",
+                        color: mutedText,
+                        marginTop: "15px"
+                    }
+                },
+
+                "The website adjusts certain text colors automatically when contrast is too low. This preview uses sample content and does not replace a full accessibility review."
+            )
+        );
+    }
+});
+
+
+// ==========================================
+// REGISTER BRAND APPEARANCE PREVIEW
+// ==========================================
+
+CMS.registerPreviewTemplate(
+    "branding_content",
+    AppearancePreview
+);
 
 </script>
 

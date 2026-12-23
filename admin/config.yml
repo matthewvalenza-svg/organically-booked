@@ -378,3 +378,164 @@ collections:
           - label: "Footer Copyright Text"
             name: "footerText"
             widget: "string"
+
+
+
+  # ==========================================
+  # BRAND APPEARANCE
+  # ==========================================
+
+  - name: "branding"
+    label: "Brand Appearance"
+    description: "Customize your website colors, fonts, logos and visual style."
+
+    files:
+      - name: "branding_content"
+        label: "Customize Website Appearance"
+        file: "content/branding.json"
+        format: "json"
+
+        fields:
+
+          # BRAND COLORS
+
+          - label: "Main Background Color"
+            name: "backgroundColor"
+            widget: "color"
+            default: "#faf5e5"
+            enableAlpha: false
+            hint: "The main background color of your website."
+
+          - label: "Primary Brand Color"
+            name: "primaryColor"
+            widget: "color"
+            default: "#25483e"
+            enableAlpha: false
+            hint: "Used for headlines, buttons and dark backgrounds."
+
+          - label: "Accent Color"
+            name: "accentColor"
+            widget: "color"
+            default: "#368c7c"
+            enableAlpha: false
+            hint: "Used for highlighted text and decorative accents."
+
+          - label: "Highlight Color"
+            name: "highlightColor"
+            widget: "color"
+            default: "#d4aa38"
+            enableAlpha: false
+            hint: "Used for gold accents, borders and special buttons."
+
+          - label: "Secondary Background Color"
+            name: "secondaryBackgroundColor"
+            widget: "color"
+            default: "#e5e9d5"
+            enableAlpha: false
+
+          - label: "Card Background Color"
+            name: "cardBackgroundColor"
+            widget: "color"
+            default: "#ffffff"
+            enableAlpha: false
+
+          - label: "Secondary Text Color"
+            name: "mutedTextColor"
+            widget: "color"
+            default: "#637268"
+            enableAlpha: false
+            hint: "Used for descriptions and supporting text."
+
+          - label: "Botanical Accent Color"
+            name: "oliveColor"
+            widget: "color"
+            default: "#87934e"
+            enableAlpha: false
+
+          - label: "Border Color"
+            name: "borderColor"
+            widget: "color"
+            default: "#dddccb"
+            enableAlpha: false
+
+          # TYPOGRAPHY
+
+          - label: "Heading Font"
+            name: "headingFont"
+            widget: "select"
+            default: "Playfair Display"
+            options:
+              - label: "Elegant - Playfair Display"
+                value: "Playfair Display"
+              - label: "Classic - Georgia"
+                value: "Georgia"
+              - label: "Modern - DM Sans"
+                value: "DM Sans"
+              - label: "Minimal - Arial"
+                value: "Arial"
+
+          - label: "Body Font"
+            name: "bodyFont"
+            widget: "select"
+            default: "DM Sans"
+            options:
+              - label: "Modern - DM Sans"
+                value: "DM Sans"
+              - label: "Classic - Georgia"
+                value: "Georgia"
+              - label: "Minimal - Arial"
+                value: "Arial"
+
+          # WEBSITE STYLING
+
+          - label: "Button Style"
+            name: "buttonStyle"
+            widget: "select"
+            default: "rounded"
+            options:
+              - label: "Rounded - Pill Shape"
+                value: "rounded"
+              - label: "Soft - Rounded Corners"
+                value: "soft"
+              - label: "Square - Clean Edges"
+                value: "square"
+
+          - label: "Homepage Image Shape"
+            name: "heroImageShape"
+            widget: "select"
+            default: "arch"
+            options:
+              - label: "Elegant Arch"
+                value: "arch"
+              - label: "Rounded Rectangle"
+                value: "rounded"
+              - label: "Circle"
+                value: "circle"
+              - label: "Square"
+                value: "square"
+
+          # LOGOS AND ICONS
+
+          - label: "Navigation Logo"
+            name: "navigationLogo"
+            widget: "image"
+            default: "/images/logo.webp.jpg"
+            required: false
+            hint: "The logo displayed in your website header."
+
+          - label: "Browser Tab Icon"
+            name: "favicon"
+            widget: "image"
+            default: "/images/logo.webp.jpg"
+            required: false
+            hint: "The small icon displayed in browser tabs."
+
+          - label: "Navigation Logo Size"
+            name: "logoSize"
+            widget: "number"
+            value_type: "int"
+            default: 85
+            min: 50
+            max: 120
+            step: 5
+            hint: "Logo size in pixels. Recommended size is 85."

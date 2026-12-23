@@ -1,0 +1,22 @@
+
+{
+    "backgroundColor": "#faf5e5",
+    "primaryColor": "#25483e",
+    "accentColor": "#368c7c",
+    "highlightColor": "#d4aa38",
+    "secondaryBackgroundColor": "#e5e9d5",
+    "cardBackgroundColor": "#ffffff",
+    "mutedTextColor": "#637268",
+    "oliveColor": "#87934e",
+    "borderColor": "#dddccb",
+
+    "headingFont": "Playfair Display",
+    "bodyFont": "DM Sans",
+
+    "buttonStyle": "rounded",
+    "heroImageShape": "arch",
+
+    "navigationLogo": "/images/logo.webp.jpg",
+    "favicon": "/images/logo.webp.jpg",
+    "logoSize": 85
+}
