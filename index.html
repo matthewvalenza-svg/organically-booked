@@ -4,17 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Organically Booked — real connections, meaningful growth.">
+    <meta name="description" id="seo-description"
+          content="Organically Booked — real connections, meaningful growth.">
     <meta name="theme-color" content="#25483e">
 
-    <title>Organically Booked | Home</title>
+    <title>Organically Booked</title>
 
-    <link rel="icon" type="image/jpeg" href="images/logo.webp.jpg">
+    <link rel="canonical" href="https://organicallybooked.com/">
+    <link rel="icon" href="images/logo.webp.jpg">
     <link rel="stylesheet" href="style.css">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 
     <script src="script.js" defer></script>
@@ -22,36 +23,31 @@
 
 <body>
 
-    <!-- NAVIGATION -->
+    <div id="announcement" class="announcement" hidden>
+        <a id="announcement-link"></a>
+    </div>
 
     <header>
-        <nav class="navbar container">
+        <nav class="navbar container" aria-label="Main navigation">
 
             <a href="#home" class="brand">
-                <img
-                    src="images/logo.webp.jpg"
-                    alt="Organically Booked"
-                    style="width:85px; height:85px; object-fit:contain;"
-                >
+                <img src="images/logo.webp.jpg"
+                     alt="Organically Booked">
             </a>
 
-            <button
-                id="menu-button"
-                aria-label="Open navigation"
-                aria-controls="navigation"
-                aria-expanded="false">
-                ☰
-            </button>
+            <button id="menu-button"
+                    aria-label="Toggle navigation"
+                    aria-controls="navigation"
+                    aria-expanded="false">☰</button>
 
             <div class="nav-links" id="navigation">
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
                 <a href="#services">Services</a>
+                <a href="#testimonials" id="reviews-nav" hidden>Reviews</a>
+                <a href="#faq" id="faq-nav" hidden>FAQ</a>
                 <a href="#contact">Contact</a>
-
-                <a href="#contact" class="button">
-                    Let's Connect
-                </a>
+                <a href="#contact" class="button">Let's Connect</a>
             </div>
 
         </nav>
@@ -59,19 +55,17 @@
 
     <main>
 
-        <!-- HOMEPAGE -->
-
         <section class="hero" id="home">
             <div class="container hero-grid">
 
                 <div>
-                    <p class="eyebrow">
-                        WELCOME TO ORGANICALLY BOOKED
+                    <p class="eyebrow" id="hero-eyebrow">
+                        Welcome to Organically Booked
                     </p>
 
                     <h1>
-                        Real connections.
-                        <em>Meaningful growth.</em>
+                        <span id="hero-title">Real connections.</span>
+                        <em id="hero-accent">Meaningful growth.</em>
                     </h1>
 
                     <p class="intro" id="hero-description">
@@ -80,69 +74,56 @@
                     </p>
 
                     <div class="actions">
+                        <a href="#services" class="button"
+                           id="hero-button">Explore Our Services</a>
 
-                        <a href="#services" class="button">
-                            Explore Our Services
-                        </a>
-
-                        <a
-                            href="https://www.instagram.com/organicallybooked/"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="outline-button">
-                            Follow Us
-                        </a>
-
+                        <a href="https://www.instagram.com/organicallybooked/"
+                           class="outline-button"
+                           id="hero-instagram"
+                           target="_blank"
+                           rel="noopener noreferrer">Follow Us</a>
                     </div>
                 </div>
 
                 <div class="hero-art">
-
-                    <img
-                        src="images/logo.webp.jpg"
-                        alt="Organically Booked botanical logo"
-                    >
-
+                    <img id="hero-image"
+                         src="images/logo.webp.jpg"
+                         alt="Organically Booked">
                 </div>
 
             </div>
         </section>
 
-        <!-- BRAND VALUES -->
-
-        <section class="brand-strip">
-            <div class="container strip-content">
-
+        <section class="brand-strip" id="values-section">
+            <div class="container strip-content" id="brand-values">
                 <span>✦ Authentic Connections</span>
-
                 <span>✦ Intentional Growth</span>
-
                 <span>✦ Personalized Approach</span>
-
             </div>
         </section>
-
-        <!-- ABOUT -->
 
         <section class="section" id="about">
             <div class="container about-grid">
 
                 <div class="about-art">
-                    <span>
-                        Rooted in<br>
-                        connection.
+                    <img id="founder-image"
+                         alt="Founder of Organically Booked"
+                         hidden>
+
+                    <span id="founder-placeholder">
+                        Rooted in<br>connection.
                     </span>
                 </div>
 
                 <div>
+                    <p class="eyebrow">Our Story</p>
 
-                    <p class="eyebrow">
-                        OUR STORY
-                    </p>
-
-                    <h2>
+                    <h2 id="about-title">
                         Growth starts with a genuine connection.
                     </h2>
+
+                    <h3 id="founder-name" hidden></h3>
+                    <p id="founder-title" class="muted" hidden></p>
 
                     <p id="about-description">
                         Organically Booked is built around authenticity,
@@ -152,97 +133,99 @@
                     <a href="#contact" class="text-link">
                         Get to know us →
                     </a>
-
                 </div>
 
             </div>
         </section>
-
-        <!-- SERVICES -->
 
         <section class="section services" id="services">
             <div class="container">
 
                 <div class="section-heading">
-
-                    <p class="eyebrow">
-                        WHAT WE DO
-                    </p>
-
-                    <h2>Our Services</h2>
-
-                    <p>
+                    <p class="eyebrow">What We Do</p>
+                    <h2 id="services-title">Our Services</h2>
+                    <p id="services-description">
                         Discover how we can work together.
                     </p>
-
                 </div>
 
                 <div class="service-grid" id="service-grid">
-
-                    <p>
-                        Contact us to learn more about our services.
-                    </p>
-
+                    <p>Contact us to learn more about our services.</p>
                 </div>
 
             </div>
         </section>
 
-        <!-- CONTACT -->
+        <section class="section testimonials" id="testimonials" hidden>
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Client Experiences</p>
+                    <h2 id="testimonials-title">
+                        Kind Words From Our Clients
+                    </h2>
+                </div>
+
+                <div class="service-grid" id="testimonials-grid"></div>
+
+            </div>
+        </section>
+
+        <section class="section faq-section" id="faq" hidden>
+            <div class="container narrow">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Good to Know</p>
+                    <h2 id="faq-title">Frequently Asked Questions</h2>
+                </div>
+
+                <div id="faq-list"></div>
+
+            </div>
+        </section>
 
         <section class="section contact" id="contact">
             <div class="container">
 
-                <p class="eyebrow">
-                    LET'S GROW TOGETHER
-                </p>
+                <p class="eyebrow">Let's Grow Together</p>
 
-                <h2>
+                <h2 id="contact-title">
                     Ready to make a connection?
                 </h2>
 
-                <p>
+                <p id="contact-description">
                     We would love to hear from you.
                 </p>
 
-                <a
-                    id="booking-link"
-                    href="https://www.instagram.com/organicallybooked/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="button gold-button">
-
+                <a id="booking-link"
+                   href="https://www.instagram.com/organicallybooked/"
+                   class="button gold-button"
+                   target="_blank"
+                   rel="noopener noreferrer">
                     Connect With Us
-
                 </a>
 
-                <div class="social-links">
-
-                    <a
-                        href="https://www.instagram.com/organicallybooked/"
-                        target="_blank"
-                        rel="noopener noreferrer">
-
-                        Instagram · @organicallybooked
-
-                    </a>
-
+                <div class="contact-details">
+                    <a id="email-link" hidden></a>
+                    <a id="phone-link" hidden></a>
+                    <p id="location" hidden></p>
                 </div>
+
+                <div class="social-links" id="social-links"></div>
 
             </div>
         </section>
 
     </main>
 
-    <!-- FOOTER -->
-
     <footer>
         <div class="container footer-content">
 
-            <span>Organically Booked</span>
+            <span id="footer-business">Organically Booked</span>
 
             <span>
-                © <span id="year"></span> All rights reserved.
+                © <span id="year"></span>
+                <span id="footer-text">All rights reserved.</span>
             </span>
 
         </div>
