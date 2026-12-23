@@ -18,7 +18,7 @@ locale: "en"
 collections:
   - name: "website"
     label: "Website Management"
-    description: "Manage Organically Booked website content."
+    description: "Manage your Organically Booked website."
 
     files:
       - name: "content"
@@ -27,25 +27,102 @@ collections:
         format: "json"
 
         fields:
+
+          # BUSINESS SETTINGS
+
+          - label: "Business Name"
+            name: "businessName"
+            widget: "string"
+
+          # ANNOUNCEMENTS
+
+          - label: "Show Announcement Banner"
+            name: "announcementEnabled"
+            widget: "boolean"
+            default: false
+
+          - label: "Announcement Text"
+            name: "announcementText"
+            widget: "string"
+            required: false
+            hint: "Promotions, updates or important announcements."
+
+          - label: "Announcement Link"
+            name: "announcementUrl"
+            widget: "string"
+            required: false
+
+          # HOMEPAGE
+
+          - label: "Homepage Welcome Text"
+            name: "heroEyebrow"
+            widget: "string"
+
+          - label: "Homepage Main Headline"
+            name: "heroTitle"
+            widget: "string"
+
+          - label: "Homepage Accent Headline"
+            name: "heroAccent"
+            widget: "string"
+
           - label: "Homepage Description"
             name: "heroDescription"
             widget: "text"
-            hint: "The introduction displayed on your homepage."
+
+          - label: "Homepage Image"
+            name: "heroImage"
+            widget: "image"
+            required: false
+            hint: "Upload a photo or select an existing image."
+
+          - label: "Homepage Button Text"
+            name: "heroButtonText"
+            widget: "string"
+
+          - label: "Brand Values"
+            name: "brandValues"
+            widget: "list"
+            required: false
+            field:
+              label: "Value"
+              name: "value"
+              widget: "string"
+
+          # ABOUT AND FOUNDER
+
+          - label: "About Section Headline"
+            name: "aboutTitle"
+            widget: "string"
 
           - label: "About Your Business"
             name: "aboutDescription"
             widget: "text"
-            hint: "Tell visitors about your business."
 
-          - label: "Booking or Contact Link"
-            name: "bookingUrl"
+          - label: "Founder Name"
+            name: "founderName"
             widget: "string"
-            hint: "Enter your Instagram, scheduling or contact URL."
+            required: false
 
-          - label: "Booking Button Text"
-            name: "bookingButtonText"
+          - label: "Founder Professional Title"
+            name: "founderTitle"
             widget: "string"
-            default: "Connect With Us"
+            required: false
+
+          - label: "Founder Photograph"
+            name: "founderImage"
+            widget: "image"
+            required: false
+
+          # SERVICES
+
+          - label: "Services Section Headline"
+            name: "servicesTitle"
+            widget: "string"
+
+          - label: "Services Introduction"
+            name: "servicesDescription"
+            widget: "text"
 
           - label: "Services and Pricing"
             name: "services"
@@ -66,8 +143,143 @@ collections:
                 name: "price"
                 widget: "string"
                 required: false
+                hint: "Example: Starting at $250 or Contact for pricing."
+
+              - label: "Service Photograph"
+                name: "image"
+                widget: "image"
+                required: false
+
+              - label: "Service Button Text"
+                name: "buttonText"
+                widget: "string"
+                default: "Learn More"
+                required: false
 
               - label: "Service Booking Link"
                 name: "url"
                 widget: "string"
                 required: false
+
+          # TESTIMONIALS
+
+          - label: "Testimonials Section Headline"
+            name: "testimonialsTitle"
+            widget: "string"
+
+          - label: "Client Testimonials"
+            name: "testimonials"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}"
+
+            fields:
+              - label: "Client Name"
+                name: "name"
+                widget: "string"
+
+              - label: "Client Business or Title"
+                name: "business"
+                widget: "string"
+                required: false
+
+              - label: "Client Testimonial"
+                name: "quote"
+                widget: "text"
+                hint: "Only publish reviews you have permission to share."
+
+          # FREQUENTLY ASKED QUESTIONS
+
+          - label: "FAQ Section Headline"
+            name: "faqTitle"
+            widget: "string"
+
+          - label: "Frequently Asked Questions"
+            name: "faqs"
+            widget: "list"
+            required: false
+            summary: "{{fields.question}}"
+
+            fields:
+              - label: "Question"
+                name: "question"
+                widget: "string"
+
+              - label: "Answer"
+                name: "answer"
+                widget: "text"
+
+          # CONTACT AND BOOKING
+
+          - label: "Contact Section Headline"
+            name: "contactTitle"
+            widget: "string"
+
+          - label: "Contact Section Description"
+            name: "contactDescription"
+            widget: "text"
+
+          - label: "Booking or Contact Link"
+            name: "bookingUrl"
+            widget: "string"
+            required: false
+            hint: "Enter a scheduling or contact URL."
+
+          - label: "Booking Button Text"
+            name: "bookingButtonText"
+            widget: "string"
+
+          - label: "Public Business Email"
+            name: "email"
+            widget: "string"
+            required: false
+
+          - label: "Public Business Phone"
+            name: "phone"
+            widget: "string"
+            required: false
+
+          - label: "Business Location or Service Area"
+            name: "location"
+            widget: "string"
+            required: false
+
+          # SOCIAL MEDIA
+
+          - label: "Instagram URL"
+            name: "instagram"
+            widget: "string"
+            required: false
+
+          - label: "Facebook URL"
+            name: "facebook"
+            widget: "string"
+            required: false
+
+          - label: "LinkedIn URL"
+            name: "linkedin"
+            widget: "string"
+            required: false
+
+          - label: "TikTok URL"
+            name: "tiktok"
+            widget: "string"
+            required: false
+
+          # SEARCH ENGINE SETTINGS
+
+          - label: "Google Search Page Title"
+            name: "seoTitle"
+            widget: "string"
+            hint: "Aim for approximately 50–60 characters."
+
+          - label: "Google Search Description"
+            name: "seoDescription"
+            widget: "text"
+            hint: "Briefly describe your business in approximately 150–160 characters."
+
+          # FOOTER
+
+          - label: "Footer Text"
+            name: "footerText"
+            widget: "string"
