@@ -1,6 +1,8 @@
 
-const menuButton = document.getElementById("menu-button");
-const navigation = document.getElementById("navigation");
+const $ = id => document.getElementById(id);
+
+const menuButton = $("menu-button");
+const navigation = $("navigation");
 
 menuButton.addEventListener("click", () => {
     const open = navigation.classList.toggle("open");
@@ -14,15 +16,102 @@ navigation.querySelectorAll("a").forEach(link => {
     });
 });
 
-document.getElementById("year").textContent =
-    new Date().getFullYear();
+$("year").textContent = new Date().getFullYear();
+
+function text(id, value) {
+    const element = $(id);
+
+    if (element && typeof value === "string") {
+        element.textContent = value;
+    }
+}
+
+function optionalText(id, value) {
+    const element = $(id);
+
+    if (!element) return;
+
+    element.textContent = value || "";
+    element.hidden = !value;
+}
 
 function safeUrl(value) {
     try {
         const url = new URL(value);
-        return url.protocol === "https:" ? url.href : "";
+
+        return url.protocol === "https:"
+            ? url.href
+            : "";
     } catch {
         return "";
+    }
+}
+
+function imageUrl(value) {
+    if (!value) return "";
+
+    try {
+        const url = new URL(value, document.baseURI);
+
+        if (
+            url.protocol === "https:" &&
+            url.origin === window.location.origin
+        ) {
+            return url.href;
+        }
+    } catch {}
+
+    return "";
+}
+
+function create(tag, value, className) {
+    const element = document.createElement(tag);
+
+    if (value) element.textContent = value;
+    if (className) element.className = className;
+
+    return element;
+}
+
+function list(value) {
+    return Array.isArray(value) ? value : [];
+}
+
+function externalLink(label, url, className) {
+    const link = create("a", label, className);
+
+    link.href = safeUrl(url) || "#contact";
+
+    if (safeUrl(url)) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+    }
+
+    return link;
+}
+
+function setImage(id, path, onSuccess) {
+    const img = $(id);
+    const url = imageUrl(path);
+
+    if (!img || !url) return;
+
+    img.onload = () => {
+        img.hidden = false;
+
+        if (onSuccess) onSuccess();
+    };
+
+    img.onerror = () => {
+        img.hidden = true;
+    };
+
+    img.src = url;
+
+    if (img.complete && img.naturalWidth > 0) {
+        img.hidden = false;
+
+        if (onSuccess) onSuccess();
     }
 }
 
@@ -36,61 +125,289 @@ async function loadContent() {
             throw new Error("Content unavailable");
         }
 
-        const content = await response.json();
+        const data = await response.json();
 
-        document.getElementById("hero-description").textContent =
-            content.heroDescription;
+        // Search settings
 
-        document.getElementById("about-description").textContent =
-            content.aboutDescription;
+        document.title =
+            data.seoTitle || "Organically Booked";
 
-        const bookingLink =
-            document.getElementById("booking-link");
+        $("seo-description").content =
+            data.seoDescription || "";
 
-        const bookingUrl = safeUrl(content.bookingUrl);
+        // Homepage
 
-        if (bookingUrl) {
-            bookingLink.href = bookingUrl;
+        text("hero-eyebrow", data.heroEyebrow);
+        text("hero-title", data.heroTitle);
+        text("hero-accent", data.heroAccent);
+        text("hero-description", data.heroDescription);
+        text("hero-button", data.heroButtonText);
+
+        setImage(
+            "hero-image",
+            data.heroImage,
+            () => {
+                $("hero-image").classList.toggle(
+                    "custom-photo",
+                    !data.heroImage.includes("logo.webp.jpg")
+                );
+            }
+        );
+
+        const instagram = safeUrl(data.instagram);
+
+        $("hero-instagram").hidden = !instagram;
+
+        if (instagram) {
+            $("hero-instagram").href = instagram;
         }
 
-        bookingLink.textContent =
-            content.bookingButtonText || "Connect With Us";
+        // Announcements
 
-        const grid = document.getElementById("service-grid");
+        if (data.announcementEnabled &&
+            data.announcementText) {
 
-        if (Array.isArray(content.services) &&
-            content.services.length > 0) {
+            $("announcement").hidden = false;
 
+            text(
+                "announcement-link",
+                data.announcementText
+            );
+
+            const url = safeUrl(data.announcementUrl);
+
+            if (url) {
+                $("announcement-link").href = url;
+            }
+        }
+
+        // Brand values
+
+        const values = list(data.brandValues);
+
+        $("brand-values").replaceChildren();
+
+        values.forEach(value => {
+            $("brand-values").append(
+                create("span", "✦ " + value)
+            );
+        });
+
+        $("values-section").hidden = !values.length;
+
+        // Founder and business information
+
+        text("about-title", data.aboutTitle);
+        text("about-description", data.aboutDescription);
+
+        optionalText("founder-name", data.founderName);
+        optionalText("founder-title", data.founderTitle);
+
+        setImage(
+            "founder-image",
+            data.founderImage,
+            () => {
+                $("founder-placeholder").hidden = true;
+            }
+        );
+
+        // Services
+
+        text("services-title", data.servicesTitle);
+        text(
+            "services-description",
+            data.servicesDescription
+        );
+
+        const services = list(data.services);
+        const grid = $("service-grid");
+
+        if (services.length) {
             grid.replaceChildren();
 
-            content.services.forEach(service => {
+            services.forEach(service => {
+                const card = create(
+                    "article",
+                    "",
+                    "service-card"
+                );
 
-                const card = document.createElement("article");
-                card.className = "service-card";
+                const photo = imageUrl(service.image);
 
-                const title = document.createElement("h3");
-                title.textContent = service.name;
+                if (photo) {
+                    const img = create("img");
 
-                const description = document.createElement("p");
-                description.textContent = service.description;
+                    img.src = photo;
+                    img.alt = service.name || "Service";
+                    img.className = "service-image";
+                    img.loading = "lazy";
 
-                const price = document.createElement("div");
-                price.className = "service-price";
-                price.textContent = service.price || "";
+                    img.onerror = () => {
+                        img.hidden = true;
+                    };
 
-                const button = document.createElement("a");
-                button.className = "button";
-                button.textContent = "Learn More";
-                button.href =
-                    safeUrl(service.url) || bookingUrl || "#contact";
+                    card.append(img);
+                }
 
-                card.append(title, description, price, button);
-                grid.appendChild(card);
+                card.append(
+                    create("h3", service.name),
+                    create("p", service.description)
+                );
+
+                if (service.price) {
+                    card.append(
+                        create(
+                            "div",
+                            service.price,
+                            "service-price"
+                        )
+                    );
+                }
+
+                card.append(
+                    externalLink(
+                        service.buttonText || "Learn More",
+                        safeUrl(service.url) ||
+                        safeUrl(data.bookingUrl),
+                        "button"
+                    )
+                );
+
+                grid.append(card);
             });
         }
 
+        // Testimonials
+
+        const reviews = list(data.testimonials);
+
+        text(
+            "testimonials-title",
+            data.testimonialsTitle
+        );
+
+        $("testimonials").hidden = !reviews.length;
+        $("reviews-nav").hidden = !reviews.length;
+
+        $("testimonials-grid").replaceChildren();
+
+        reviews.forEach(review => {
+            const card = create(
+                "article",
+                "",
+                "review-card"
+            );
+
+            card.append(
+                create(
+                    "blockquote",
+                    "“" + (review.quote || "") + "”"
+                ),
+                create("strong", review.name),
+                create("small", review.business)
+            );
+
+            $("testimonials-grid").append(card);
+        });
+
+        // Frequently asked questions
+
+        const faqs = list(data.faqs);
+
+        text("faq-title", data.faqTitle);
+
+        $("faq").hidden = !faqs.length;
+        $("faq-nav").hidden = !faqs.length;
+
+        $("faq-list").replaceChildren();
+
+        faqs.forEach(faq => {
+            const details = create("details");
+
+            details.append(
+                create("summary", faq.question),
+                create("p", faq.answer)
+            );
+
+            $("faq-list").append(details);
+        });
+
+        // Contact and booking
+
+        text("contact-title", data.contactTitle);
+
+        text(
+            "contact-description",
+            data.contactDescription
+        );
+
+        text(
+            "booking-link",
+            data.bookingButtonText || "Connect With Us"
+        );
+
+        const booking = safeUrl(data.bookingUrl);
+
+        if (booking) {
+            $("booking-link").href = booking;
+        } else if (data.email &&
+                   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+
+            $("booking-link").href =
+                "mailto:" + data.email;
+
+        } else {
+            $("booking-link").hidden = true;
+        }
+
+        if (
+            data.email &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
+        ) {
+            $("email-link").href =
+                "mailto:" + data.email;
+
+            optionalText("email-link", data.email);
+        }
+
+        if (data.phone) {
+            $("phone-link").href =
+                "tel:" + data.phone.replace(/[^\d+]/g, "");
+
+            optionalText("phone-link", data.phone);
+        }
+
+        optionalText("location", data.location);
+
+        // Social media
+
+        const socials = [
+            ["Instagram", data.instagram],
+            ["Facebook", data.facebook],
+            ["LinkedIn", data.linkedin],
+            ["TikTok", data.tiktok]
+        ];
+
+        $("social-links").replaceChildren();
+
+        socials.forEach(([label, url]) => {
+            if (safeUrl(url)) {
+                $("social-links").append(
+                    externalLink(label, url)
+                );
+            }
+        });
+
+        // Footer
+
+        text("footer-business", data.businessName);
+        text("footer-text", data.footerText);
+
     } catch (error) {
-        console.error("Website content could not load:", error);
+        console.error(
+            "Website content could not load:",
+            error
+        );
     }
 }
 
