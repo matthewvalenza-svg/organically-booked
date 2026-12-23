@@ -15,101 +15,119 @@ public_folder: "/images"
 locale: "en"
 
 collections:
-  - name: "website"
-    label: "Organically Booked"
-    description: "Your website management workspace."
+
+  # ==========================================
+  # HOMEPAGE
+  # ==========================================
+
+  - name: "homepage"
+    label: "Homepage"
+    description: "Manage your website's first impression."
 
     files:
-      - name: "content"
-        label: "Manage Your Website"
-        file: "content.json"
+      - name: "homepage_content"
+        label: "Edit Homepage"
+        file: "content/homepage.json"
         format: "json"
 
         fields:
-
-          # BUSINESS INFORMATION
-
-          - label: "Business Name"
-            name: "businessName"
-            widget: "string"
-            hint: "Your official business name."
-
-          # HOMEPAGE
-
-          - label: "Homepage - Welcome Text"
+          - label: "Welcome Text"
             name: "heroEyebrow"
             widget: "string"
-            hint: "The small text above your main headline."
+            hint: "Small text above the main headline."
 
-          - label: "Homepage - Main Headline"
+          - label: "Main Headline"
             name: "heroTitle"
             widget: "string"
-            hint: "The first thing visitors read."
 
-          - label: "Homepage - Accent Headline"
+          - label: "Accent Headline"
             name: "heroAccent"
             widget: "string"
-            hint: "The highlighted second line of your headline."
+            hint: "The highlighted second line."
 
-          - label: "Homepage - Introduction"
+          - label: "Homepage Introduction"
             name: "heroDescription"
             widget: "text"
-            hint: "Briefly explain what your business does and who you help."
+            hint: "Explain what your business does and who you help."
 
-          - label: "Homepage - Featured Image"
+          - label: "Featured Image"
             name: "heroImage"
             widget: "image"
             required: false
-            hint: "Upload a professional photograph or use your logo."
 
-          - label: "Homepage - Button Text"
+          - label: "Button Text"
             name: "heroButtonText"
             widget: "string"
 
-          - label: "Homepage - Brand Values"
+          - label: "Brand Values"
             name: "brandValues"
             widget: "list"
             required: false
             collapsed: true
-            allow_add: true
             field:
               label: "Brand Value"
               name: "value"
               widget: "string"
 
-          # ABOUT THE FOUNDER
+  # ==========================================
+  # ABOUT AND FOUNDER
+  # ==========================================
 
-          - label: "About - Section Headline"
+  - name: "about"
+    label: "About & Founder"
+    description: "Share your story and introduce yourself."
+
+    files:
+      - name: "about_content"
+        label: "Edit About Section"
+        file: "content/about.json"
+        format: "json"
+
+        fields:
+          - label: "Section Headline"
             name: "aboutTitle"
             widget: "string"
 
-          - label: "About - Business Story"
+          - label: "Business Story and Biography"
             name: "aboutDescription"
             widget: "text"
-            hint: "Explain your story, mission and what makes your business unique."
+            hint: "Describe your background, mission and business."
 
-          - label: "About - Founder Name"
+          - label: "Founder Name"
             name: "founderName"
             widget: "string"
             required: false
 
-          - label: "About - Professional Title"
+          - label: "Professional Title"
             name: "founderTitle"
             widget: "string"
             required: false
 
-          - label: "About - Founder Photograph"
+          - label: "Founder Photograph"
             name: "founderImage"
             widget: "image"
             required: false
 
-          # SERVICES
+  # ==========================================
+  # SERVICES AND PRICING
+  # ==========================================
 
-          - label: "Services - Section Headline"
+  - name: "services"
+    label: "Services & Pricing"
+    description: "Manage your services, packages and prices."
+
+    files:
+      - name: "services_content"
+        label: "Manage Services"
+        file: "content/services.json"
+        format: "json"
+
+        fields:
+          - label: "Section Headline"
             name: "servicesTitle"
             widget: "string"
 
-          - label: "Services - Introduction"
+          - label: "Services Introduction"
             name: "servicesDescription"
             widget: "text"
 
@@ -118,9 +136,8 @@ collections:
             widget: "list"
             required: false
             collapsed: true
-            allow_add: true
             summary: "{{fields.name}} - {{fields.price}}"
-            hint: "Add, remove or reorder your service offerings."
+            hint: "Add, edit, remove or reorder services."
 
             fields:
               - label: "Service Name"
@@ -135,9 +152,9 @@ collections:
                 name: "price"
                 widget: "string"
                 required: false
-                hint: "Example: Starting at $250 or Contact for pricing."
+                hint: "Example: Starting at $250."
 
-              - label: "Service Image"
+              - label: "Service Photograph"
                 name: "image"
                 widget: "image"
                 required: false
@@ -145,18 +162,31 @@ collections:
               - label: "Button Text"
                 name: "buttonText"
                 widget: "string"
-                required: false
                 default: "Learn More"
+                required: false
 
-              - label: "Booking or Service URL"
+              - label: "Booking or Service Link"
                 name: "url"
                 widget: "string"
                 required: false
-                hint: "Use a complete https:// link."
+                hint: "Use a complete https:// URL."
 
-          # TESTIMONIALS
+  # ==========================================
+  # TESTIMONIALS
+  # ==========================================
 
-          - label: "Testimonials - Section Headline"
+  - name: "testimonials"
+    label: "Testimonials"
+    description: "Manage client reviews and feedback."
+
+    files:
+      - name: "testimonials_content"
+        label: "Manage Testimonials"
+        file: "content/testimonials.json"
+        format: "json"
+
+        fields:
+          - label: "Section Headline"
             name: "testimonialsTitle"
             widget: "string"
 
@@ -165,7 +195,6 @@ collections:
             widget: "list"
             required: false
             collapsed: true
-            allow_add: true
             summary: "{{fields.name}}"
             hint: "Only publish testimonials with permission."
 
@@ -183,18 +212,30 @@ collections:
                 name: "quote"
                 widget: "text"
 
-          # FAQ
+  # ==========================================
+  # FREQUENTLY ASKED QUESTIONS
+  # ==========================================
 
-          - label: "FAQ - Section Headline"
+  - name: "faq"
+    label: "Frequently Asked Questions"
+    description: "Answer common questions from potential clients."
+
+    files:
+      - name: "faq_content"
+        label: "Manage FAQs"
+        file: "content/faq.json"
+        format: "json"
+
+        fields:
+          - label: "Section Headline"
             name: "faqTitle"
             widget: "string"
 
-          - label: "Frequently Asked Questions"
+          - label: "Questions and Answers"
             name: "faqs"
             widget: "list"
             required: false
             collapsed: true
-            allow_add: true
             summary: "{{fields.question}}"
 
             fields:
@@ -206,96 +247,134 @@ collections:
                 name: "answer"
                 widget: "text"
 
-          # ANNOUNCEMENTS
+  # ==========================================
+  # ANNOUNCEMENTS
+  # ==========================================
 
-          - label: "Announcement - Show Banner"
+  - name: "announcements"
+    label: "Announcements"
+    description: "Publish promotions and business updates."
+
+    files:
+      - name: "announcements_content"
+        label: "Manage Announcements"
+        file: "content/announcements.json"
+        format: "json"
+
+        fields:
+          - label: "Show Announcement Banner"
             name: "announcementEnabled"
             widget: "boolean"
             default: false
-            hint: "Turn on to display an announcement at the top of your website."
 
-          - label: "Announcement - Message"
+          - label: "Announcement Message"
             name: "announcementText"
             widget: "string"
             required: false
 
-          - label: "Announcement - Link"
+          - label: "Announcement Link"
             name: "announcementUrl"
             widget: "string"
             required: false
 
-          # CONTACT AND BOOKING
+  # ==========================================
+  # CONTACT AND SOCIAL MEDIA
+  # ==========================================
 
-          - label: "Contact - Headline"
+  - name: "contact"
+    label: "Contact & Social Media"
+    description: "Manage contact information and booking links."
+
+    files:
+      - name: "contact_content"
+        label: "Edit Contact Information"
+        file: "content/contact.json"
+        format: "json"
+
+        fields:
+          - label: "Contact Section Headline"
             name: "contactTitle"
             widget: "string"
 
-          - label: "Contact - Description"
+          - label: "Contact Description"
             name: "contactDescription"
             widget: "text"
 
-          - label: "Booking - Scheduling or Contact Link"
+          - label: "Booking or Contact Link"
             name: "bookingUrl"
             widget: "string"
             required: false
-            hint: "Use Instagram for now, or add a scheduling link later."
+            hint: "Use Instagram for now or add a scheduling link later."
 
-          - label: "Booking - Button Text"
+          - label: "Booking Button Text"
             name: "bookingButtonText"
             widget: "string"
 
-          - label: "Contact - Public Business Email"
+          - label: "Public Business Email"
             name: "email"
             widget: "string"
             required: false
-            hint: "Leave blank until you are ready to receive business inquiries."
+            hint: "Leave blank until your business email is ready."
 
-          - label: "Contact - Public Phone Number"
+          - label: "Public Phone Number"
             name: "phone"
             widget: "string"
             required: false
 
-          - label: "Contact - Location or Service Area"
+          - label: "Location or Service Area"
             name: "location"
             widget: "string"
             required: false
 
-          # SOCIAL MEDIA
-
-          - label: "Social Media - Instagram"
+          - label: "Instagram"
             name: "instagram"
             widget: "string"
             required: false
 
-          - label: "Social Media - Facebook"
+          - label: "Facebook"
             name: "facebook"
             widget: "string"
             required: false
 
-          - label: "Social Media - LinkedIn"
+          - label: "LinkedIn"
             name: "linkedin"
             widget: "string"
             required: false
 
-          - label: "Social Media - TikTok"
+          - label: "TikTok"
             name: "tiktok"
             widget: "string"
             required: false
 
-          # SEARCH ENGINE SETTINGS
+  # ==========================================
+  # BUSINESS AND SEO SETTINGS
+  # ==========================================
 
-          - label: "SEO - Website Title"
+  - name: "settings"
+    label: "Business & SEO Settings"
+    description: "Manage business identity and search descriptions."
+
+    files:
+      - name: "settings_content"
+        label: "Edit Business Settings"
+        file: "content/settings.json"
+        format: "json"
+
+        fields:
+          - label: "Business Name"
+            name: "businessName"
+            widget: "string"
+
+          - label: "Website Search Title"
             name: "seoTitle"
             widget: "string"
-            hint: "Aim for a clear title of approximately 50-60 characters."
+            hint: "Aim for approximately 50-60 characters."
 
-          - label: "SEO - Website Description"
+          - label: "Website Search Description"
             name: "seoDescription"
             widget: "text"
-            hint: "Summarize your business in approximately 150-160 characters."
+            hint: "Describe your business in approximately 150-160 characters."
 
-          # FOOTER
-
-          - label: "Footer - Copyright Text"
+          - label: "Footer Copyright Text"
             name: "footerText"
             widget: "string"
