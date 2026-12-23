@@ -1,7 +1,57 @@
+
 {
-  "heroDescription": "Building meaningful connections through a thoughtful, authentic and personalized approach.   ",
-  "aboutDescription": "Organically Booked is built around authenticity, intention and meaningful relationships.",
-  "bookingUrl": "https://www.instagram.com/organicallybooked/",
-  "bookingButtonText": "Connect With Us",
-  "services": []
+    "businessName": "Organically Booked",
+
+    "seoTitle": "Organically Booked | Real Connections. Meaningful Growth.",
+    "seoDescription": "Discover Organically Booked and our personalized approach to meaningful growth.",
+
+    "announcementEnabled": false,
+    "announcementText": "",
+    "announcementUrl": "",
+
+    "heroEyebrow": "Welcome to Organically Booked",
+    "heroTitle": "Real connections.",
+    "heroAccent": "Meaningful growth.",
+    "heroDescription": "Building meaningful connections through a thoughtful, authentic and personalized approach.",
+    "heroImage": "/images/logo.webp.jpg",
+    "heroButtonText": "Explore Our Services",
+
+    "brandValues": [
+        "Authentic Connections",
+        "Intentional Growth",
+        "Personalized Approach"
+    ],
+
+    "aboutTitle": "Growth starts with a genuine connection.",
+    "aboutDescription": "Organically Booked is built around authenticity, intention and meaningful relationships.",
+    "founderName": "",
+    "founderTitle": "",
+    "founderImage": "",
+
+    "servicesTitle": "Our Services",
+    "servicesDescription": "Discover how we can work together.",
+    "services": [],
+
+    "testimonialsTitle": "Kind Words From Our Clients",
+    "testimonials": [],
+
+    "faqTitle": "Frequently Asked Questions",
+    "faqs": [],
+
+    "contactTitle": "Ready to make a connection?",
+    "contactDescription": "We would love to hear from you.",
+
+    "bookingUrl": "https://www.instagram.com/organicallybooked/",
+    "bookingButtonText": "Connect With Us",
+
+    "email": "",
+    "phone": "",
+    "location": "",
+
+    "instagram": "https://www.instagram.com/organicallybooked/",
+    "facebook": "",
+    "linkedin": "",
+    "tiktok": "",
+
+    "footerText": "All rights reserved."
 }
