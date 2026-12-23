@@ -8,28 +8,302 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="robots" content="noindex, nofollow">
-
     <meta name="theme-color" content="#25483e">
 
     <title>Organically Booked | Management Dashboard</title>
 
-    <link rel="icon"
-          type="image/jpeg"
-          href="../images/logo.webp.jpg">
+    <link rel="icon" href="../images/logo.webp.jpg">
 
     <style>
         body {
             margin: 0;
-            background-color: #faf5e5;
+            background: #faf5e5;
             font-family: Arial, sans-serif;
         }
     </style>
-
 </head>
 
 <body>
 
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+<script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+
+<script>
+    CMS.registerPreviewStyle("/style.css");
+
+    CMS.registerPreviewStyle(`
+        body {
+            background: #faf5e5;
+            padding: 24px;
+        }
+
+        .editor-preview {
+            color: #25483e;
+            font-family: Arial, sans-serif;
+        }
+
+        .editor-preview section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: #ffffff;
+            border-radius: 12px;
+        }
+
+        .editor-preview h1 {
+            font-size: 38px;
+        }
+
+        .editor-preview h2 {
+            font-size: 28px;
+        }
+
+        .editor-preview img {
+            max-width: 100%;
+            max-height: 280px;
+            object-fit: contain;
+            margin: 15px auto;
+        }
+
+        .preview-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #637268;
+            margin-bottom: 15px;
+        }
+
+        .preview-item {
+            padding: 18px;
+            background: #faf5e5;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+    `, { raw: true });
+
+    const WebsitePreview = createClass({
+
+        render: function() {
+
+            const entry = this.props.entry;
+
+            const data = entry.get("data").toJS();
+
+            const h = window.h;
+
+            const asset = path => {
+                if (!path) return "";
+                return String(this.props.getAsset(path));
+            };
+
+            const section = (label, children) =>
+                h(
+                    "section",
+                    {},
+                    h(
+                        "p",
+                        { className: "preview-label" },
+                        label
+                    ),
+                    ...children
+                );
+
+            const photo = (path, alt) =>
+                path
+                    ? h("img", {
+                        src: asset(path),
+                        alt: alt
+                    })
+                    : null;
+
+            return h(
+                "div",
+                { className: "editor-preview" },
+
+                data.announcementEnabled &&
+                data.announcementText
+                    ? h(
+                        "div",
+                        { className: "announcement" },
+                        data.announcementText
+                    )
+                    : null,
+
+                section("Homepage", [
+
+                    photo(
+                        data.heroImage,
+                        data.businessName
+                    ),
+
+                    h(
+                        "p",
+                        { className: "eyebrow" },
+                        data.heroEyebrow
+                    ),
+
+                    h(
+                        "h1",
+                        {},
+                        data.heroTitle,
+                        h("em", {}, data.heroAccent)
+                    ),
+
+                    h("p", {}, data.heroDescription),
+
+                    h(
+                        "span",
+                        { className: "button" },
+                        data.heroButtonText
+                    )
+                ]),
+
+                section("About", [
+
+                    photo(
+                        data.founderImage,
+                        data.founderName
+                    ),
+
+                    h("h2", {}, data.aboutTitle),
+
+                    h("h3", {}, data.founderName),
+
+                    h("p", {}, data.founderTitle),
+
+                    h("p", {}, data.aboutDescription)
+                ]),
+
+                section("Services", [
+
+                    h("h2", {}, data.servicesTitle),
+
+                    h(
+                        "p",
+                        {},
+                        data.servicesDescription
+                    ),
+
+                    ...(data.services || []).map(
+                        (service, index) =>
+                            h(
+                                "div",
+                                {
+                                    key: index,
+                                    className: "preview-item"
+                                },
+
+                                photo(
+                                    service.image,
+                                    service.name
+                                ),
+
+                                h("h3", {}, service.name),
+
+                                h(
+                                    "p",
+                                    {},
+                                    service.description
+                                ),
+
+                                h(
+                                    "strong",
+                                    {},
+                                    service.price
+                                )
+                            )
+                    )
+                ]),
+
+                ...(data.testimonials || []).length
+                    ? [
+                        section("Testimonials", [
+
+                            h(
+                                "h2",
+                                {},
+                                data.testimonialsTitle
+                            ),
+
+                            ...data.testimonials.map(
+                                (review, index) =>
+                                    h(
+                                        "div",
+                                        {
+                                            key: index,
+                                            className: "preview-item"
+                                        },
+
+                                        h(
+                                            "p",
+                                            {},
+                                            "“" + review.quote + "”"
+                                        ),
+
+                                        h(
+                                            "strong",
+                                            {},
+                                            review.name
+                                        )
+                                    )
+                            )
+                        ])
+                    ]
+                    : [],
+
+                ...(data.faqs || []).length
+                    ? [
+                        section("Frequently Asked Questions", [
+
+                            h("h2", {}, data.faqTitle),
+
+                            ...data.faqs.map(
+                                (faq, index) =>
+                                    h(
+                                        "div",
+                                        {
+                                            key: index,
+                                            className: "preview-item"
+                                        },
+
+                                        h(
+                                            "strong",
+                                            {},
+                                            faq.question
+                                        ),
+
+                                        h("p", {}, faq.answer)
+                                    )
+                            )
+                        ])
+                    ]
+                    : [],
+
+                section("Contact", [
+
+                    h("h2", {}, data.contactTitle),
+
+                    h("p", {}, data.contactDescription),
+
+                    h(
+                        "span",
+                        { className: "button" },
+                        data.bookingButtonText
+                    ),
+
+                    h("p", {}, data.email),
+
+                    h("p", {}, data.phone),
+
+                    h("p", {}, data.location)
+                ])
+            );
+        }
+    });
+
+    CMS.registerPreviewTemplate(
+        "content",
+        WebsitePreview
+    );
+</script>
 
 </body>
 </html>
