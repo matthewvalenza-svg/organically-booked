@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
 
@@ -8,6 +9,7 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="robots" content="noindex, nofollow">
+
     <meta name="theme-color" content="#25483e">
 
     <title>Organically Booked | Management Dashboard</title>
@@ -28,6 +30,7 @@
 <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
 <script>
+
     CMS.registerPreviewStyle("/style.css");
 
     CMS.registerPreviewStyle(`
@@ -36,273 +39,474 @@
             padding: 24px;
         }
 
-        .editor-preview {
+        .ob-preview {
             color: #25483e;
             font-family: Arial, sans-serif;
+            overflow-wrap: anywhere;
         }
 
-        .editor-preview section {
-            margin-bottom: 35px;
-            padding: 25px;
+        .ob-preview .preview-panel {
             background: #ffffff;
+            padding: 28px;
             border-radius: 12px;
+            border: 1px solid #dddccb;
+            margin-bottom: 20px;
         }
 
-        .editor-preview h1 {
+        .ob-preview .preview-label {
+            color: #368c7c;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .ob-preview h1 {
             font-size: 38px;
         }
 
-        .editor-preview h2 {
+        .ob-preview h2 {
             font-size: 28px;
         }
 
-        .editor-preview img {
+        .ob-preview img {
             max-width: 100%;
             max-height: 280px;
             object-fit: contain;
-            margin: 15px auto;
+            margin: 20px auto;
+            border-radius: 8px;
         }
 
-        .preview-label {
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: #637268;
-            margin-bottom: 15px;
-        }
-
-        .preview-item {
-            padding: 18px;
+        .ob-preview .preview-item {
             background: #faf5e5;
+            padding: 20px;
             border-radius: 8px;
             margin-bottom: 15px;
         }
+
+        .ob-preview .preview-note {
+            color: #637268;
+            font-size: 13px;
+            font-style: italic;
+        }
+
+        .ob-preview .preview-search {
+            color: #1a0dab;
+            font-size: 21px;
+            margin-bottom: 8px;
+        }
     `, { raw: true });
 
-    const WebsitePreview = createClass({
+    function makePreview(category) {
 
-        render: function() {
+        return createClass({
 
-            const entry = this.props.entry;
+            render: function() {
 
-            const data = entry.get("data").toJS();
+                const data = this.props.entry
+                    .get("data")
+                    .toJS();
 
-            const h = window.h;
+                const h = window.h;
 
-            const asset = path => {
-                if (!path) return "";
-                return String(this.props.getAsset(path));
-            };
+                const photo = (path, alt) => {
+                    if (!path) return null;
 
-            const section = (label, children) =>
-                h(
-                    "section",
-                    {},
+                    return h("img", {
+                        src: String(
+                            this.props.getAsset(path)
+                        ),
+                        alt: alt || ""
+                    });
+                };
+
+                const panel = (label, children) =>
                     h(
-                        "p",
-                        { className: "preview-label" },
-                        label
-                    ),
-                    ...children
-                );
-
-            const photo = (path, alt) =>
-                path
-                    ? h("img", {
-                        src: asset(path),
-                        alt: alt
-                    })
-                    : null;
-
-            return h(
-                "div",
-                { className: "editor-preview" },
-
-                data.announcementEnabled &&
-                data.announcementText
-                    ? h(
                         "div",
-                        { className: "announcement" },
-                        data.announcementText
-                    )
-                    : null,
+                        { className: "preview-panel" },
+                        h(
+                            "p",
+                            { className: "preview-label" },
+                            label
+                        ),
+                        ...children
+                    );
 
-                section("Homepage", [
-
-                    photo(
-                        data.heroImage,
-                        data.businessName
-                    ),
-
+                const note = message =>
                     h(
                         "p",
-                        { className: "eyebrow" },
-                        data.heroEyebrow
-                    ),
+                        { className: "preview-note" },
+                        message
+                    );
 
-                    h(
-                        "h1",
-                        {},
-                        data.heroTitle,
-                        h("em", {}, data.heroAccent)
-                    ),
-
-                    h("p", {}, data.heroDescription),
-
+                const button = label =>
                     h(
                         "span",
                         { className: "button" },
-                        data.heroButtonText
-                    )
-                ]),
+                        label || "Learn More"
+                    );
 
-                section("About", [
+                let content;
 
-                    photo(
-                        data.founderImage,
-                        data.founderName
-                    ),
+                // HOMEPAGE PREVIEW
 
-                    h("h2", {}, data.aboutTitle),
+                if (category === "homepage") {
 
-                    h("h3", {}, data.founderName),
+                    content = panel("Homepage Preview", [
 
-                    h("p", {}, data.founderTitle),
+                        photo(
+                            data.heroImage,
+                            "Organically Booked"
+                        ),
 
-                    h("p", {}, data.aboutDescription)
-                ]),
+                        h(
+                            "p",
+                            { className: "eyebrow" },
+                            data.heroEyebrow
+                        ),
 
-                section("Services", [
+                        h(
+                            "h1",
+                            {},
+                            data.heroTitle,
+                            h("em", {}, data.heroAccent)
+                        ),
 
-                    h("h2", {}, data.servicesTitle),
+                        h("p", {}, data.heroDescription),
 
-                    h(
-                        "p",
-                        {},
-                        data.servicesDescription
-                    ),
+                        button(data.heroButtonText),
 
-                    ...(data.services || []).map(
-                        (service, index) =>
-                            h(
+                        h(
+                            "div",
+                            { style: { marginTop: "25px" } },
+
+                            ...(data.brandValues || []).map(
+                                (value, i) =>
+                                    h(
+                                        "p",
+                                        { key: i },
+                                        "✦ " + value
+                                    )
+                            )
+                        )
+                    ]);
+                }
+
+                // ABOUT AND FOUNDER PREVIEW
+
+                if (category === "about") {
+
+                    content = panel("About & Founder", [
+
+                        photo(
+                            data.founderImage,
+                            data.founderName
+                        ),
+
+                        h("h2", {}, data.aboutTitle),
+
+                        h("h3", {}, data.founderName),
+
+                        h("p", {}, data.founderTitle),
+
+                        h("p", {}, data.aboutDescription)
+                    ]);
+                }
+
+                // SERVICES PREVIEW
+
+                if (category === "services") {
+
+                    content = panel("Services & Pricing", [
+
+                        h("h2", {}, data.servicesTitle),
+
+                        h(
+                            "p",
+                            {},
+                            data.servicesDescription
+                        ),
+
+                        ...(data.services || []).map(
+                            (service, i) =>
+                                h(
+                                    "div",
+                                    {
+                                        key: i,
+                                        className: "preview-item"
+                                    },
+
+                                    photo(
+                                        service.image,
+                                        service.name
+                                    ),
+
+                                    h("h3", {}, service.name),
+
+                                    h(
+                                        "p",
+                                        {},
+                                        service.description
+                                    ),
+
+                                    h(
+                                        "p",
+                                        {},
+                                        h(
+                                            "strong",
+                                            {},
+                                            service.price
+                                        )
+                                    ),
+
+                                    button(service.buttonText)
+                                )
+                        ),
+
+                        !(data.services || []).length
+                            ? note("No services added yet.")
+                            : null
+                    ]);
+                }
+
+                // TESTIMONIALS PREVIEW
+
+                if (category === "testimonials") {
+
+                    content = panel("Testimonials", [
+
+                        h(
+                            "h2",
+                            {},
+                            data.testimonialsTitle
+                        ),
+
+                        ...(data.testimonials || []).map(
+                            (review, i) =>
+                                h(
+                                    "div",
+                                    {
+                                        key: i,
+                                        className: "preview-item"
+                                    },
+
+                                    h(
+                                        "blockquote",
+                                        {},
+                                        "“" + review.quote + "”"
+                                    ),
+
+                                    h("p", {}, review.name),
+
+                                    h(
+                                        "small",
+                                        {},
+                                        review.business
+                                    )
+                                )
+                        ),
+
+                        !(data.testimonials || []).length
+                            ? note(
+                                "This section is hidden on your website until testimonials are added."
+                            )
+                            : null
+                    ]);
+                }
+
+                // FAQ PREVIEW
+
+                if (category === "faq") {
+
+                    content = panel("FAQs", [
+
+                        h("h2", {}, data.faqTitle),
+
+                        ...(data.faqs || []).map(
+                            (faq, i) =>
+                                h(
+                                    "details",
+                                    {
+                                        key: i,
+                                        open: true
+                                    },
+
+                                    h(
+                                        "summary",
+                                        {},
+                                        faq.question
+                                    ),
+
+                                    h("p", {}, faq.answer)
+                                )
+                        ),
+
+                        !(data.faqs || []).length
+                            ? note(
+                                "This section is hidden until questions are added."
+                            )
+                            : null
+                    ]);
+                }
+
+                // ANNOUNCEMENTS PREVIEW
+
+                if (category === "announcements") {
+
+                    content = panel("Announcement Banner", [
+
+                        data.announcementEnabled &&
+                        data.announcementText
+
+                            ? h(
                                 "div",
-                                {
-                                    key: index,
-                                    className: "preview-item"
-                                },
+                                { className: "announcement" },
+                                data.announcementText
+                            )
 
-                                photo(
-                                    service.image,
-                                    service.name
-                                ),
+                            : note(
+                                "Your announcement banner is currently hidden."
+                            )
+                    ]);
+                }
 
-                                h("h3", {}, service.name),
+                // CONTACT PREVIEW
 
+                if (category === "contact") {
+
+                    const socials = [
+                        ["Instagram", data.instagram],
+                        ["Facebook", data.facebook],
+                        ["LinkedIn", data.linkedin],
+                        ["TikTok", data.tiktok]
+                    ];
+
+                    content = panel("Contact & Social Media", [
+
+                        h("h2", {}, data.contactTitle),
+
+                        h("p", {}, data.contactDescription),
+
+                        data.bookingUrl || data.email
+                            ? button(data.bookingButtonText)
+                            : null,
+
+                        h("p", {}, data.email),
+
+                        h("p", {}, data.phone),
+
+                        h("p", {}, data.location),
+
+                        ...socials
+                            .filter(item => item[1])
+                            .map(([name, url]) =>
                                 h(
                                     "p",
-                                    {},
-                                    service.description
-                                ),
-
-                                h(
-                                    "strong",
-                                    {},
-                                    service.price
+                                    { key: name },
+                                    name + ": " + url
                                 )
                             )
-                    )
-                ]),
+                    ]);
+                }
 
-                ...(data.testimonials || []).length
-                    ? [
-                        section("Testimonials", [
+                // BUSINESS AND SEO PREVIEW
+
+                if (category === "settings") {
+
+                    content = panel("Business & SEO", [
+
+                        h("h2", {}, data.businessName),
+
+                        h(
+                            "p",
+                            {},
+                            "Illustrative search result:"
+                        ),
+
+                        h(
+                            "div",
+                            { className: "preview-item" },
 
                             h(
-                                "h2",
+                                "small",
                                 {},
-                                data.testimonialsTitle
+                                "organicallybooked.com"
                             ),
 
-                            ...data.testimonials.map(
-                                (review, index) =>
-                                    h(
-                                        "div",
-                                        {
-                                            key: index,
-                                            className: "preview-item"
-                                        },
+                            h(
+                                "div",
+                                { className: "preview-search" },
+                                data.seoTitle
+                            ),
 
-                                        h(
-                                            "p",
-                                            {},
-                                            "“" + review.quote + "”"
-                                        ),
+                            h("p", {}, data.seoDescription)
+                        ),
 
-                                        h(
-                                            "strong",
-                                            {},
-                                            review.name
-                                        )
-                                    )
-                            )
-                        ])
-                    ]
-                    : [],
+                        h(
+                            "p",
+                            {},
+                            "© " +
+                            new Date().getFullYear() +
+                            " " +
+                            data.businessName +
+                            " — " +
+                            data.footerText
+                        )
+                    ]);
+                }
 
-                ...(data.faqs || []).length
-                    ? [
-                        section("Frequently Asked Questions", [
+                return h(
+                    "div",
+                    { className: "ob-preview" },
+                    content
+                );
+            }
+        });
+    }
 
-                            h("h2", {}, data.faqTitle),
-
-                            ...data.faqs.map(
-                                (faq, index) =>
-                                    h(
-                                        "div",
-                                        {
-                                            key: index,
-                                            className: "preview-item"
-                                        },
-
-                                        h(
-                                            "strong",
-                                            {},
-                                            faq.question
-                                        ),
-
-                                        h("p", {}, faq.answer)
-                                    )
-                            )
-                        ])
-                    ]
-                    : [],
-
-                section("Contact", [
-
-                    h("h2", {}, data.contactTitle),
-
-                    h("p", {}, data.contactDescription),
-
-                    h(
-                        "span",
-                        { className: "button" },
-                        data.bookingButtonText
-                    ),
-
-                    h("p", {}, data.email),
-
-                    h("p", {}, data.phone),
-
-                    h("p", {}, data.location)
-                ])
-            );
-        }
-    });
+    // REGISTER ALL EIGHT PREVIEWS
 
     CMS.registerPreviewTemplate(
-        "content",
-        WebsitePreview
+        "homepage_content",
+        makePreview("homepage")
     );
+
+    CMS.registerPreviewTemplate(
+        "about_content",
+        makePreview("about")
+    );
+
+    CMS.registerPreviewTemplate(
+        "services_content",
+        makePreview("services")
+    );
+
+    CMS.registerPreviewTemplate(
+        "testimonials_content",
+        makePreview("testimonials")
+    );
+
+    CMS.registerPreviewTemplate(
+        "faq_content",
+        makePreview("faq")
+    );
+
+    CMS.registerPreviewTemplate(
+        "announcements_content",
+        makePreview("announcements")
+    );
+
+    CMS.registerPreviewTemplate(
+        "contact_content",
+        makePreview("contact")
+    );
+
+    CMS.registerPreviewTemplate(
+        "settings_content",
+        makePreview("settings")
+    );
+
 </script>
 
 </body>

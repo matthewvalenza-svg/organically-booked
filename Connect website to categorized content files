@@ -4,19 +4,23 @@ const $ = id => document.getElementById(id);
 const menuButton = $("menu-button");
 const navigation = $("navigation");
 
-menuButton.addEventListener("click", () => {
-    const open = navigation.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(open));
-});
-
-navigation.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navigation.classList.remove("open");
-        menuButton.setAttribute("aria-expanded", "false");
+if (menuButton && navigation) {
+    menuButton.addEventListener("click", () => {
+        const open = navigation.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
     });
-});
 
-$("year").textContent = new Date().getFullYear();
+    navigation.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navigation.classList.remove("open");
+            menuButton.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
+if ($("year")) {
+    $("year").textContent = new Date().getFullYear();
+}
 
 function text(id, value) {
     const element = $(id);
@@ -38,10 +42,7 @@ function optionalText(id, value) {
 function safeUrl(value) {
     try {
         const url = new URL(value);
-
-        return url.protocol === "https:"
-            ? url.href
-            : "";
+        return url.protocol === "https:" ? url.href : "";
     } catch {
         return "";
     }
@@ -79,10 +80,11 @@ function list(value) {
 
 function externalLink(label, url, className) {
     const link = create("a", label, className);
+    const validUrl = safeUrl(url);
 
-    link.href = safeUrl(url) || "#contact";
+    link.href = validUrl || "#contact";
 
-    if (safeUrl(url)) {
+    if (validUrl) {
         link.target = "_blank";
         link.rel = "noopener noreferrer";
     }
@@ -96,6 +98,8 @@ function setImage(id, path, onSuccess) {
 
     if (!img || !url) return;
 
+    const previous = img.getAttribute("src");
+
     img.onload = () => {
         img.hidden = false;
 
@@ -103,7 +107,13 @@ function setImage(id, path, onSuccess) {
     };
 
     img.onerror = () => {
-        img.hidden = true;
+        img.onerror = null;
+
+        if (previous && previous !== url) {
+            img.src = previous;
+        } else {
+            img.hidden = true;
+        }
     };
 
     img.src = url;
@@ -115,19 +125,67 @@ function setImage(id, path, onSuccess) {
     }
 }
 
+// Load a single JSON content file.
+
+async function fetchJSON(path) {
+    const response = await fetch(path, {
+        cache: "no-cache"
+    });
+
+    if (!response.ok) {
+        throw new Error("Unable to load " + path);
+    }
+
+    const data = await response.json();
+
+    if (!data || typeof data !== "object" ||
+        Array.isArray(data)) {
+        throw new Error("Invalid content: " + path);
+    }
+
+    return data;
+}
+
+// Combine all eight content categories.
+
+async function getWebsiteContent() {
+    const files = [
+        "homepage",
+        "about",
+        "services",
+        "testimonials",
+        "faq",
+        "announcements",
+        "contact",
+        "settings"
+    ];
+
+    try {
+        const results = await Promise.all(
+            files.map(file =>
+                fetchJSON("content/" + file + ".json")
+            )
+        );
+
+        return Object.assign({}, ...results);
+
+    } catch (error) {
+        console.warn(
+            "Using backup website content:",
+            error
+        );
+
+        return await fetchJSON("content.json");
+    }
+}
+
+// Display website content.
+
 async function loadContent() {
     try {
-        const response = await fetch("content.json", {
-            cache: "no-cache"
-        });
+        const data = await getWebsiteContent();
 
-        if (!response.ok) {
-            throw new Error("Content unavailable");
-        }
-
-        const data = await response.json();
-
-        // Search settings
+        // SEO settings
 
         document.title =
             data.seoTitle || "Organically Booked";
@@ -143,16 +201,12 @@ async function loadContent() {
         text("hero-description", data.heroDescription);
         text("hero-button", data.heroButtonText);
 
-        setImage(
-            "hero-image",
-            data.heroImage,
-            () => {
-                $("hero-image").classList.toggle(
-                    "custom-photo",
-                    !data.heroImage.includes("logo.webp.jpg")
-                );
-            }
-        );
+        setImage("hero-image", data.heroImage, () => {
+            $("hero-image").classList.toggle(
+                "custom-photo",
+                !data.heroImage.includes("logo.webp.jpg")
+            );
+        });
 
         const instagram = safeUrl(data.instagram);
 
@@ -164,11 +218,12 @@ async function loadContent() {
 
         // Announcements
 
-        if (data.announcementEnabled &&
-            data.announcementText) {
+        $("announcement").hidden = !(
+            data.announcementEnabled &&
+            data.announcementText
+        );
 
-            $("announcement").hidden = false;
-
+        if (!$("announcement").hidden) {
             text(
                 "announcement-link",
                 data.announcementText
@@ -178,6 +233,9 @@ async function loadContent() {
 
             if (url) {
                 $("announcement-link").href = url;
+            } else {
+                $("announcement-link")
+                    .removeAttribute("href");
             }
         }
 
@@ -195,7 +253,7 @@ async function loadContent() {
 
         $("values-section").hidden = !values.length;
 
-        // Founder and business information
+        // About and founder
 
         text("about-title", data.aboutTitle);
         text("about-description", data.aboutDescription);
@@ -203,17 +261,14 @@ async function loadContent() {
         optionalText("founder-name", data.founderName);
         optionalText("founder-title", data.founderTitle);
 
-        setImage(
-            "founder-image",
-            data.founderImage,
-            () => {
-                $("founder-placeholder").hidden = true;
-            }
-        );
+        setImage("founder-image", data.founderImage, () => {
+            $("founder-placeholder").hidden = true;
+        });
 
         // Services
 
         text("services-title", data.servicesTitle);
+
         text(
             "services-description",
             data.servicesDescription
@@ -222,60 +277,67 @@ async function loadContent() {
         const services = list(data.services);
         const grid = $("service-grid");
 
-        if (services.length) {
-            grid.replaceChildren();
+        grid.replaceChildren();
 
-            services.forEach(service => {
-                const card = create(
-                    "article",
-                    "",
-                    "service-card"
-                );
+        if (!services.length) {
+            grid.append(
+                create(
+                    "p",
+                    "Contact us to learn more about our services."
+                )
+            );
+        }
 
-                const photo = imageUrl(service.image);
+        services.forEach(service => {
+            const card = create(
+                "article",
+                "",
+                "service-card"
+            );
 
-                if (photo) {
-                    const img = create("img");
+            const photo = imageUrl(service.image);
 
-                    img.src = photo;
-                    img.alt = service.name || "Service";
-                    img.className = "service-image";
-                    img.loading = "lazy";
+            if (photo) {
+                const img = create("img");
 
-                    img.onerror = () => {
-                        img.hidden = true;
-                    };
+                img.src = photo;
+                img.alt = service.name || "Service";
+                img.className = "service-image";
+                img.loading = "lazy";
 
-                    card.append(img);
-                }
+                img.onerror = () => {
+                    img.hidden = true;
+                };
 
+                card.append(img);
+            }
+
+            card.append(
+                create("h3", service.name),
+                create("p", service.description)
+            );
+
+            if (service.price) {
                 card.append(
-                    create("h3", service.name),
-                    create("p", service.description)
-                );
-
-                if (service.price) {
-                    card.append(
-                        create(
-                            "div",
-                            service.price,
-                            "service-price"
-                        )
-                    );
-                }
-
-                card.append(
-                    externalLink(
-                        service.buttonText || "Learn More",
-                        safeUrl(service.url) ||
-                        safeUrl(data.bookingUrl),
-                        "button"
+                    create(
+                        "div",
+                        service.price,
+                        "service-price"
                     )
                 );
+            }
 
-                grid.append(card);
-            });
-        }
+            card.append(
+                externalLink(
+                    service.buttonText || "Learn More",
+                    safeUrl(service.url) ||
+                    safeUrl(data.bookingUrl),
+                    "button"
+                )
+            );
+
+            grid.append(card);
+        });
 
         // Testimonials
 
@@ -348,25 +410,21 @@ async function loadContent() {
 
         const booking = safeUrl(data.bookingUrl);
 
+        const validEmail =
+            typeof data.email === "string" &&
+            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+
         if (booking) {
             $("booking-link").href = booking;
-        } else if (data.email &&
-                   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-
-            $("booking-link").href =
-                "mailto:" + data.email;
-
+        } else if (validEmail) {
+            $("booking-link").href = "mailto:" + data.email;
+            $("booking-link").removeAttribute("target");
         } else {
             $("booking-link").hidden = true;
         }
 
-        if (
-            data.email &&
-            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)
-        ) {
-            $("email-link").href =
-                "mailto:" + data.email;
-
+        if (validEmail) {
+            $("email-link").href = "mailto:" + data.email;
             optionalText("email-link", data.email);
         }
 
