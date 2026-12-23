@@ -1,0 +1,73 @@
+
+backend:
+  name: github
+  repo: matthewvalenza-svg/organically-booked
+  branch: main
+  site_domain: organically-booked.netlify.app
+
+site_url: https://organicallybooked.com
+display_url: https://organicallybooked.com
+
+logo_url: https://organicallybooked.com/images/logo.webp.jpg
+
+media_folder: "images"
+public_folder: "/images"
+
+locale: "en"
+
+collections:
+  - name: "website"
+    label: "Website Management"
+    description: "Manage Organically Booked website content."
+
+    files:
+      - name: "content"
+        label: "Edit Website Content"
+        file: "content.json"
+        format: "json"
+
+        fields:
+          - label: "Homepage Description"
+            name: "heroDescription"
+            widget: "text"
+            hint: "The introduction displayed on your homepage."
+
+          - label: "About Your Business"
+            name: "aboutDescription"
+            widget: "text"
+            hint: "Tell visitors about your business."
+
+          - label: "Booking or Contact Link"
+            name: "bookingUrl"
+            widget: "string"
+            hint: "Enter your Instagram, scheduling or contact URL."
+
+          - label: "Booking Button Text"
+            name: "bookingButtonText"
+            widget: "string"
+            default: "Connect With Us"
+
+          - label: "Services and Pricing"
+            name: "services"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}}"
+
+            fields:
+              - label: "Service Name"
+                name: "name"
+                widget: "string"
+
+              - label: "Service Description"
+                name: "description"
+                widget: "text"
+
+              - label: "Price"
+                name: "price"
+                widget: "string"
+                required: false
+
+              - label: "Service Booking Link"
+                name: "url"
+                widget: "string"
+                required: false
